@@ -80,15 +80,42 @@ db.prepare("UPDATE arena SET data=? WHERE id='lobby'").run(JSON.stringify(retryS
 const rejected=await typedCall(retryId,'word',{word:'tree'});assert.equal(rejected.message,'That word has already been played.');assert.equal(rejected.match.deadline,retryMatch.deadline);assert.equal(rejected.match.turn,retryMatch.turn);assert.equal(rejected.match.completedTurns,retryMatch.completedTurns);assert.deepEqual(rejected.match.hearts,retryMatch.hearts);
 const retried=await typedCall(retryId,'word',{word:'tiger'});assert.equal(retried.message,'');assert.equal(retried.match.words.at(-1).word,'tiger');assert.notEqual(retried.match.turn,retryMatch.turn);
 for(const n of [2,3,4,5]){assert.equal(game.durationForTurns(6*n,n),9000);assert.equal(game.durationForTurns(10*n,n),5000);}
-// Evaluate the current shared play button, using the same props as the home page.
-const uiSource=fs.readFileSync('app/page.tsx','utf8'),buttonSource=fs.readFileSync('app/menu-controls.tsx','utf8'),uiAst=ts.createSourceFile('page.tsx',uiSource,ts.ScriptTarget.Latest,true,ts.ScriptKind.TSX),buttonAst=ts.createSourceFile('menu-controls.tsx',buttonSource,ts.ScriptTarget.Latest,true,ts.ScriptKind.TSX);let rankedButton,labelExpression;
-function inspectUi(node){if(ts.isVariableDeclaration(node)&&node.name.getText(buttonAst)==='label')labelExpression=node.initializer;if(ts.isJsxElement(node)&&node.openingElement.tagName.getText(buttonAst)==='button'&&node.openingElement.attributes.properties.some(p=>ts.isJsxAttribute(p)&&p.name.text==='aria-label'&&p.initializer?.getText(buttonAst)==='{label}'))rankedButton=node;ts.forEachChild(node,inspectUi)}inspectUi(buttonAst);assert(rankedButton&&labelExpression);assert(uiSource.includes('<MenuPlayButton mode={mode} nameValid={nameValid} busy={busy} ready={profileReady} onPlay={()=>start()}/>'));const gate=rankedButton.openingElement.attributes.properties.find(p=>p.name?.text==='disabled').initializer.expression.getText(buttonAst);
-const evaluateRanked=new Function('name','busy','profileReady','mode','cleanName',`const nameValid=!!cleanName(name),ready=profileReady;return {disabled:(${gate}),label:(${labelExpression.getText(buttonAst)})}`);
-for(const name of ['', '   ', '\t\n'])assert.deepEqual(evaluateRanked(name,false,true,'ranked',game.cleanName),{disabled:false,label:'Enter a name to play'});
-for(const name of ['Audi',' Adhi ','árbol'])assert.deepEqual(evaluateRanked(name,false,true,'ranked',game.cleanName),{disabled:false,label:'Play ranked'});
-assert.equal(evaluateRanked('!!!',false,true,'ranked',game.cleanName).label,'Enter a name to play');assert(evaluateRanked('Audi',true,true,'ranked',game.cleanName).disabled);assert(evaluateRanked('Audi',false,false,'ranked',game.cleanName).disabled);
-assert(uiSource.includes('aria-describedby="word-feedback"'));assert(uiSource.includes('id="word-feedback" className="word-feedback" role="alert" aria-atomic="true"'));assert(uiSource.includes('Already played. Try another word.'));
-console.log('PASS: unchanged duplicate deadline/turn/hearts, valid retry, all multiplayer timer ramps, actual ranked-button blank/whitespace/valid-name labels and busy/loading gates, input feedback association.');
+// Ranked and quick play each have a direct queue button. Exercise their
+// real disabled gates and click handlers with no network or profile writes.
+const uiSource=fs.readFileSync('app/page.tsx','utf8');
+const uiAst=ts.createSourceFile('page.tsx',uiSource,ts.ScriptTarget.Latest,true,ts.ScriptKind.TSX);
+const attr=(element,key)=>(element.openingElement??element).attributes.properties.find(p=>ts.isJsxAttribute(p)&&p.name.text===key)?.initializer;
+let modeButtons=[];
+const draftInputs=[];
+function inspectUi(node){
+ if(ts.isJsxSelfClosingElement(node)&&node.tagName.getText(uiAst)==='CensoredWordInput')draftInputs.push(node);
+ if(ts.isJsxElement(node)&&attr(node,'aria-label')?.text==='Game mode'){
+  modeButtons=node.children.filter(child=>ts.isJsxElement(child)&&child.openingElement.tagName.getText(uiAst)==='button');
+ }
+ ts.forEachChild(node,inspectUi);
+}
+inspectUi(uiAst);
+assert.equal(modeButtons.length,2);
+for(const [label,mode] of [['Ranked','ranked'],['Quick play','casual']]){
+ const button=modeButtons.find(node=>node.getText(uiAst).includes(label));
+ assert(button,label);
+ const disabled=new Function('busy','profileReady','return '+attr(button,'disabled').expression.getText(uiAst));
+ for(const busy of [false,true])for(const ready of [false,true])assert.equal(disabled(busy,ready),busy||!ready);
+ const click=new Function('setMode','requirePlayerName','setTab','call','return '+attr(button,'onClick').expression.getText(uiAst));
+ for(const name of ['', '   ', '\t\n','!!!','Audi',' Adhi ','árbol']){
+  const valid=!!game.cleanName(name),requests=[],tabs=[];
+  click(value=>assert.equal(value,mode),()=>valid,tab=>tabs.push(tab),(action,opts)=>requests.push([action,opts.mode]))();
+  assert.deepEqual(requests,valid?[['queue',mode]]:[]);
+  assert.deepEqual(tabs,valid?['arena']:[]);
+ }
+}
+assert.equal(draftInputs.length,1);
+const draftInput=draftInputs[0];
+assert.deepEqual(attr(draftInput,'aria-describedby').text.split(/\s+/),['arena-start','word-feedback']);
+assert.equal(attr(draftInput,'value').expression.getText(uiAst),'word','The draft starts with what the player typed, never the required prefix.');
+assert(uiSource.includes('id="arena-start" className="sr-only" role="status" aria-live="polite" aria-atomic="true"'));
+assert(uiSource.includes('id="word-feedback" className="word-feedback" role="alert" aria-atomic="true"'));assert(uiSource.includes('Already played. Try another word.'));
+console.log('PASS: unchanged duplicate deadline/turn/hearts, valid retry, all multiplayer timer ramps, ranked and casual name checks, queue selection, busy/loading gates and input feedback association.');
 // Rejected submissions cost one attempt; accepted trail words determine the next allowance.
 for(const [words,expected] of [[0,5],[14,5],[15,4],[29,4],[30,3],[45,2],[60,1],[150,1]])assert.equal(game.attemptsForWords(words),expected);
 for(const count of [0,15,30,45,60]){const trial=game.createMatch({id:'attempt-a',name:'A',seen:0},{id:'attempt-b',name:'B',seen:0});trial.words=Array.from({length:count},(_,i)=>({word:'used'+i,player:0}));game.beginTurn(trial);assert.equal(trial.mistakes,game.attemptsForWords(count));trial.prefix='a';trial.letter='a';const actor=trial.turn,deadline=trial.deadline,hearts=trial.hearts[actor];for(let i=trial.mistakes;i>0;i--){assert(game.play(trial,'azzz',false));if(i>1){assert.equal(trial.mistakes,i-1);assert.equal(trial.deadline,deadline);assert.equal(trial.turn,actor);}}assert.equal(trial.hearts[actor],hearts-1);assert.notEqual(trial.turn,actor);assert.equal(trial.mistakes,game.attemptsForWords(count));assert.equal(trial.words.length,count);}

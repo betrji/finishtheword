@@ -1,0 +1,127 @@
+/* The bench below the figure is reserved even before the first word, so
+   the artwork and the dial stay still as earned points are written in. */
+.atlas-daily[data-stage=playing] .atlas-sky,.pose-gallery{
+ --award-height:clamp(56px,8dvh,84px);
+}
+.atlas-daily[data-stage=playing] .atlas-sky .daily-ascent{
+ inset:0 0 auto;height:calc(100% - var(--award-height));margin:0;
+}
+.atlas-daily:is([data-stage=playing],[data-stage=result]) .daily-ascent .ascent-name{
+ width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap
+}
+.ascent-award{
+ position:absolute;bottom:0;left:50%;translate:-50% 0;isolation:isolate;
+ display:flex;align-items:center;justify-content:center;gap:12px;
+ height:var(--award-height);width:max-content;max-width:100%;
+ color:var(--atlas-paper);text-shadow:0 2px 3px #061928;text-align:left;
+ animation:award-rise .52s cubic-bezier(.16,.76,.25,1.23) both;pointer-events:none;
+}
+.ascent-award:before{
+ content:"";position:absolute;z-index:-1;inset:-35% -54%;pointer-events:none;
+ background:radial-gradient(ellipse closest-side,#032132ed 32%,#032537ce 57%,transparent)
+}
+.ascent-award span{
+ font:850 clamp(11px,.88vw,14px)/1.35 var(--atlas-body);letter-spacing:.14em;
+ color:#ffe697;text-transform:uppercase;white-space:nowrap;display:block
+}
+.ascent-award strong{
+ font:400 clamp(25px,2.4vw,38px)/1.04 var(--atlas-display);letter-spacing:-.015em;display:block
+}
+.ascent-award .award-seal{
+ width:calc(.86 * var(--award-height));overflow:visible;
+ filter:drop-shadow(0 0 6px color-mix(in srgb,var(--award) 55%,transparent))
+}
+.award-petals{animation:seal-open .94s cubic-bezier(.14,.66,.11,1) both}
+@keyframes seal-open{from{transform:scale(.24) rotate(-80deg)}45%{transform:scale(1.18) rotate(5deg)}}
+@keyframes award-rise{from{opacity:.5;transform:translateY(10px) scale(.8)}}
+
+.award-trail{
+ position:relative;display:flex;justify-content:space-between;align-items:center;
+ width:min(88%,408px);height:46px;margin:8px auto 0;isolation:isolate
+}
+.award-trail:before{content:"";position:absolute;inset:50% 3% auto;height:1px;z-index:-1;background:var(--atlas-line)}
+.award-trail>span{width:4.8%;color:var(--atlas-muted);display:flex;justify-content:center;align-items:center}
+.award-trail svg{display:block;flex:none;width:100%;overflow:visible}
+.award-trail>[data-earned=false] svg{width:65%;color:var(--atlas-line)}
+.award-trail>[data-earned=true] svg{color:var(--atlas-ink);animation:light-bead .45s var(--delay) cubic-bezier(.23,.72,.24,1.35) backwards}
+.award-trail>[data-peak=true]{width:12%;filter:drop-shadow(0 2px 2px #0c2d353b)}
+.award-trail>[data-peak=true] .award-petals{animation-delay:var(--delay);animation-fill-mode:none}
+@keyframes light-bead{0%{transform:scale(.76);opacity:.77}65%{transform:scale(1.25)}}
+
+.daily-finale{margin:auto;max-width:1580px}
+.pose-gallery{
+ position:relative;display:flex;align-items:center;justify-content:space-between;
+ margin:auto;isolation:isolate;max-width:640px;height:clamp(224px,36svh,372px);
+ --award-height:46px;overflow:clip;
+}
+.pose-frame{position:absolute;inset:4px 0 var(--award-height)}
+.pose-gallery .ascent-award{gap:8px}
+.pose-gallery .ascent-award span{font-size:11px}
+.pose-gallery .ascent-award strong{font-size:23px}
+.pose-gallery button{
+ position:relative;display:grid;place-items:center;border-radius:50%;height:46px;width:46px;padding:0;
+ color:#fff6e6;background:#092e3e;border:1px solid #ffe795;box-shadow:0 3px 9px #08252d3d;
+ margin:0 4%;cursor:pointer;transition:transform .2s ease,background .2s ease;
+}
+.pose-gallery button:enabled:hover{background:#125442;transform:scale(1.06)}
+.pose-gallery button:enabled:active{transform:scale(.94)}
+.atlas-daily .daily-finale .atlas-results .daily-result-stats{margin-top:12px}
+@media(min-width:900px){
+ .daily-finale:has(.pose-gallery){
+  display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:1.5vw;
+  width:min(94%,1580px);align-items:start;
+ }
+ .pose-gallery{
+  max-width:none;width:100%;margin:0 auto;position:sticky;overflow:visible;
+  height:min(54vw,calc((100svh - var(--mast)) * .94),940px);
+  top:max(12px,calc((100svh - var(--mast) - min(54vw,940px))/2));margin-top:max(12px,calc((100svh - var(--mast) - min(54vw,940px))/2));
+  --award-height:clamp(56px,8dvh,84px);
+ }
+ .pose-gallery button{margin:0}
+ .pose-gallery .ascent-award strong{font-size:clamp(26px,2.3vw,36px)}
+ .pose-gallery .ascent-award span{font-size:13px}
+ .atlas-daily .pose-gallery+.atlas-results{width:min(100%,610px);padding:clamp(20px,2.6vw,32px)}
+ .atlas-daily .daily-finale .atlas-results h3{font-size:clamp(34px,3.6vw,47px)}
+}
+@media(max-width:899px){
+ .pose-gallery+.atlas-results{margin-top:8px}
+ .atlas-daily .daily-finale{overflow-x:clip}
+ .atlas-daily .daily-finale .atlas-results h3{font-size:clamp(27px,7.6vw,39px);margin:6px auto 0;text-wrap:balance}
+ .atlas-daily .daily-finale .atlas-results .award-trail{height:34px;margin-top:6px}
+}
+@media(max-width:819px),(max-height:620px){
+ .atlas-daily[data-stage=playing] .atlas-sky{--award-height:46px}
+ .ascent-award{gap:8px}
+ .ascent-award span{font-size:10px}
+ .ascent-award strong{font-size:22px}
+}
+@media(max-width:659px) and (max-height:690px){
+ .pose-gallery{height:clamp(158px,30svh,206px);--award-height:35px}
+ .pose-gallery .ascent-award strong{font-size:18px}
+ .atlas-daily .daily-finale .atlas-results{margin-top:5px}
+ .atlas-daily .daily-finale .atlas-results .daily-result-stats{margin:6px auto 0;padding-block:6px}
+ .atlas-daily .daily-again{margin:12px auto 8px}
+}
+@media(max-width:659px) and (max-height:540px){
+ .atlas-daily[data-stage=playing] .atlas-sky{--award-height:32px}
+ .atlas-daily[data-stage=playing] .ascent-award strong{font-size:18px}
+ .atlas-daily[data-stage=playing] .ascent-award span{display:none}
+}
+@media(max-height:355px){
+ .atlas-daily[data-stage=playing] .atlas-sky .daily-ascent{height:100%}
+ .atlas-daily[data-stage=playing] .ascent-award{left:2%;translate:0;max-width:36%}
+ .atlas-daily[data-stage=playing] .ascent-award .award-seal{display:none}
+}
+html[data-effects=low] :is(.ascent-award,.award-petals,.award-trail svg){animation:none!important}
+.pose-flare{
+ pointer-events:none;position:absolute;width:100%;aspect-ratio:1;left:0;top:47%;translate:0 -50%;
+ opacity:0;background:radial-gradient(closest-side,#fff7b3,#ffdf91ab 47%,transparent);
+ animation:pose-release 1.64s ease-out
+}
+.atlas-daily[data-won=true] .pose-flare{animation-duration:2.68s}
+@keyframes pose-release{
+ 0%{transform:scale(.23);opacity:.36}
+ 26%{opacity:.84}
+ 100%{transform:scale(1.65);opacity:0}
+}
+html[data-effects=low] .pose-flare{display:none}

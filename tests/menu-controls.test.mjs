@@ -57,20 +57,26 @@ const previousDocument=globalThis.document,previousFrame=globalThis.requestAnima
 let states=[],refs=[],cursor=0,refCursor=0,focused='',home;
 React.useState=initial=>{const i=cursor++;if(!(i in states))states[i]=typeof initial==='function'?initial():initial;return[states[i],next=>states[i]=typeof next==='function'?next(states[i]):next]};
 React.useRef=initial=>refs[refCursor++]??={current:initial};React.useEffect=()=>{};
-globalThis.requestAnimationFrame=fn=>{fn();return 1};globalThis.document={getElementById:id=>({focus(){focused=id}})};
+globalThis.requestAnimationFrame=fn=>{fn();return 1};globalThis.document={getElementById:id=>({focus(){focused=id},scrollIntoView(){}})};
 const renderHome=()=>{cursor=refCursor=0;home=Home();return nodes(home)};
 const findHome=predicate=>nodes(home).find(predicate);
+const buttonsIn=label=>nodes(findHome(n=>n.props?.['aria-label']===label)).filter(n=>n.type==='button');
+const selectedCounts=()=>buttonsIn('Player count').filter(n=>n.props['aria-pressed']).map(text);
 try{
  renderHome();findHome(n=>n.props?.id==='name').props.onChange({target:{value:'Adhi'}});renderHome();
- findHome(n=>n.type==='button'&&text(n).includes('Ranked')).props.onClick();
- findHome(n=>n.props?.id==='player-count').props.onChange({target:{value:'5'}});renderHome();
+ assert.deepEqual(buttonsIn('Player count').map(text),['1v1','3 players','4 players','5 players']);
+ assert.deepEqual(selectedCounts(),['1v1']);
+ buttonsIn('Player count').find(n=>text(n)==='5 players').props.onClick();renderHome();
+ assert.deepEqual(selectedCounts(),['5 players']);
+ assert.equal(buttonsIn('Game mode').length,2);
+ assert(buttonsIn('Game mode').every(n=>n.props.disabled),'Both queues wait for profile readiness');
  for(const section of ['friends','practice','friends']){
   const alternatives=findHome(n=>n.type===MenuAlternatives);assert(alternatives);
   const choices=nodes(MenuAlternatives(alternatives.props)).filter(n=>n.type==='button');
   assert(choices.every(n=>n.props['aria-pressed']===undefined));
   choices.find(n=>n.props.id===`menu-${section}`).props.onClick();renderHome();
   assert.equal(focused,'setup-section-title');assert.equal(findHome(n=>n.type===MenuSetupHeader).props.section,section);
-  assert(!findHome(n=>n.type===MenuAlternatives));assert(!findHome(n=>n.props?.className==='quick-settings'));
+  assert(!findHome(n=>n.type===MenuAlternatives));assert.equal(buttonsIn('Game mode').length,0);
   assert.equal(findHome(n=>n.props?.id==='name').props.value,'Adhi');
   if(section==='friends'){
    assert.equal(findHome(n=>n.props?.id==='room-player-count').props.value,5);
@@ -82,16 +88,18 @@ try{
   }
   findHome(n=>n.type===MenuSetupHeader).props.onBack();renderHome();
   assert.equal(focused,`menu-${section}`);assert(!findHome(n=>n.type===MenuSetupHeader));
-  assert.equal(findHome(n=>n.type===MenuPlayButton).props.mode,'ranked');
-  assert.equal(findHome(n=>n.props?.id==='player-count').props.value,5);
+  const modes=buttonsIn('Game mode');
+  assert(modes.some(n=>text(n).includes('Ranked')));
+  assert(modes.some(n=>text(n).includes('Quick play')));
+  assert.deepEqual(selectedCounts(),['5 players']);
  }
  findHome(n=>n.type===MenuAlternatives).props.onSelect('friends');renderHome();
  findHome(n=>n.type===Navigation).props.onNavigate('menu');renderHome();
- assert(findHome(n=>n.type===MenuPlayButton));assert(!findHome(n=>n.type===MenuSetupHeader),'Main menu resets temporary setup selection');
+ assert.equal(buttonsIn('Game mode').length,2);assert(!findHome(n=>n.type===MenuSetupHeader),'Main menu resets temporary setup selection');
  assert.equal(findHome(n=>n.props?.id==='name').props.value,'Adhi');
  for(const component of [MenuAlternatives,MenuSetupHeader]){
   const tree=component({section:'friends',busy:true,onSelect(){},onBack(){}});
   assert(nodes(tree).filter(n=>n.type==='button').every(n=>n.props.disabled));
  }
- console.log('PASS: actual Friends/Practice/back navigation, no false pressed states, name/ranked/player-count preservation, room-code normalization, connection/busy gates, focus return, and main-menu reset. Simulated interactions.');
+ console.log('PASS: actual Friends/Practice/back navigation, exclusive count buttons, both game modes, name/player-count preservation, room-code normalization, connection/busy gates, focus return, and main-menu reset. Simulated interactions.');
 }finally{Object.assign(React,hooks);if(previousDocument===undefined)delete globalThis.document;else globalThis.document=previousDocument;if(previousFrame===undefined)delete globalThis.requestAnimationFrame;else globalThis.requestAnimationFrame=previousFrame;}

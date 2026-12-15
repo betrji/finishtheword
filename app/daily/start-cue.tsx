@@ -29,10 +29,9 @@ export function useDailyCountdown(startsAt: number | undefined, offset: number, 
 export function DailyStartCue({cue}: {cue:number}) {
   return <>
     <span className="sr-only" role="status">{cue === -1 ? 'Go!' : cue || ''}</span>
-    {!!cue&&<div className={`daily-start-cue${cue===-1?' daily-start-go':''}`} aria-hidden="true" key={cue}>
+    {cue===-1&&<div className="daily-start-cue daily-start-go" aria-hidden="true">
       <span className="daily-start-ring"/>
-      <strong>{cue===-1?'GO!':cue}</strong>
-      <div className="daily-start-lights">{[3,2,1].map(light=><i key={light} data-lit={light>=cue}/>)}</div>
+      <strong>GO!</strong>
     </div>}
   </>;
 }

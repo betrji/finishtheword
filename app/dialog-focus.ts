@@ -13,7 +13,10 @@ export function useDialogFocus(ref:RefObject<HTMLElement|null>,onClose:()=>void,
  useEffect(()=>{if(!active)return;const element=ref.current;if(!element)return;const previous=document.activeElement as HTMLElement|null;
   const focusables=()=>Array.from(element.querySelectorAll<HTMLElement>('button:not(:disabled),a[href],input:not(:disabled),select:not(:disabled),textarea:not(:disabled),summary,[tabindex="0"]')).filter(e=>e.getClientRects().length>0);
   (focusables()[0]||element).focus({preventScroll:true});
-  const key=(e:KeyboardEvent)=>trapDialogKey(e,focusables(),document.activeElement,()=>close.current());element.addEventListener('keydown',key);
+  const key=(e:KeyboardEvent)=>{
+   if(e.key==='Escape'&&e.target&&e.target instanceof Element&&e.target.closest('[data-word-meaning][open]'))return;
+   trapDialogKey(e,focusables(),document.activeElement,()=>close.current());
+  };element.addEventListener('keydown',key);
   return()=>{element.removeEventListener('keydown',key);if(previous?.isConnected)previous.focus({preventScroll:true})};
  },[ref,active]);
 }

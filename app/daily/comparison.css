@@ -1,0 +1,100 @@
+/* A cast-ink elevation plot. The amber pin marks this chain, with a
+   movable second sight for inspecting the other players' recorded scores. */
+.score-compare{
+ --mountain:var(--atlas-success);--marker:#a33e18;
+ margin:18px auto 0;text-align:left;border-block:1px solid var(--atlas-line);
+ font-family:var(--atlas-body);font-variant-numeric:tabular-nums;
+}
+html[data-theme=dark] .score-compare{--marker:#ffbf74}
+.compare-head,.compare-head>div{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.compare-head{min-height:48px}
+.compare-head h4{margin:0;color:var(--atlas-text);font:400 clamp(21px,2vw,26px)/1.1 var(--atlas-display);letter-spacing:-.02em}
+.compare-head>div{gap:4px}
+.atlas-daily .compare-head button{
+ min-height:44px;padding:0 8px;border:0;background:none;border-radius:0;color:var(--atlas-muted);
+ font:600 14px/1.2 var(--atlas-body);cursor:pointer;text-decoration-thickness:2px;text-underline-offset:7px;
+}
+.atlas-daily .compare-head button[aria-pressed=true]{color:var(--mountain);font-weight:800;text-decoration-line:underline}
+.atlas-daily .compare-head button:hover{background:var(--surface-soft)}
+.score-landscape{
+ padding:26px 12px 25px;margin:0 2px;color:var(--mountain);text-align:center;
+ background:linear-gradient(transparent 40%,color-mix(in srgb,var(--mountain) 4%,transparent) calc(100% - 25px),transparent calc(100% - 24px));
+}
+.score-hills{
+ --height:clamp(62px,8.3svh,88px);position:relative;height:var(--height);border-bottom:1px solid var(--atlas-line)
+}
+.score-hills>svg{display:block;width:100%;height:100%;overflow:visible}
+.score-hills>svg{animation:write-score .9s cubic-bezier(.2,.71,.2,1) backwards}
+@keyframes write-score{from{clip-path:inset(-8px 100% -8px -8px)}to{clip-path:inset(-8px -8px)}}
+.score-caption,.score-pin,.score-scale{position:absolute;pointer-events:none}
+.score-scale{top:calc(100% + 4px);translate:-50% 0;font:650 12px/1.3 var(--atlas-body);color:var(--atlas-muted)}
+.score-scale[data-goal=true]{color:var(--mountain);font-weight:900}
+.score-scale[data-goal=true]:before{content:"✦";position:absolute;right:calc(100% + 2px);font-size:12px}
+.score-caption{top:-24px;font:800 14px/1.2 var(--atlas-body);color:var(--marker);white-space:nowrap}
+.score-pin{
+ --pin:var(--marker);
+ width:2px;bottom:0;translate:-50% 0;background:var(--pin);
+}
+.score-pin:before{
+ content:"";position:absolute;left:0;bottom:100%;height:calc(var(--height) - 100%);width:2px;
+ background:repeating-linear-gradient(to top,var(--pin) 0 4px,transparent 4px 7px);opacity:.54
+}
+.score-pin i{
+ position:absolute;left:50%;top:0;width:14px;height:14px;translate:-50% -50%;
+ background:var(--pin);border:2px solid var(--atlas-surface);outline:1.5px solid var(--pin);
+ transform:rotate(45deg);box-shadow:0 0 0 5px color-mix(in srgb,var(--pin) 17%,transparent);
+ animation:mark-run .48s .24s cubic-bezier(.2,.7,.3,1.3) backwards
+}
+@keyframes mark-run{from{opacity:.5;scale:.32}}
+.score-probe{--pin:var(--atlas-text)}
+.score-probe i{width:10px;height:10px;border-radius:50%;animation:none}
+.score-hills:has(.score-probe) .score-caption{color:var(--atlas-text)}
+body .score-hills input[type=range]{
+ position:absolute;inset:-4px -8px;width:calc(100% + 16px);height:calc(100% + 8px);min-height:44px;
+ cursor:crosshair;opacity:0;margin:0;padding:0;
+}
+.score-hills:has(input:focus-visible){outline:2px solid var(--mountain);outline-offset:6px}
+.compare-summary{text-align:center;display:grid;gap:2px;margin:6px auto 12px;font-size:14px;line-height:1.3;color:var(--atlas-muted)}
+.compare-summary b{color:var(--atlas-text);font-weight:700}
+.compare-summary.empty{margin:0 auto 16px;text-align:left}
+.ascent-log{border-top:1px solid var(--atlas-line)}
+.ascent-log>summary{display:flex;align-items:center;gap:10px;min-height:46px;cursor:pointer;list-style:none;font-weight:750}
+.ascent-log>summary::-webkit-details-marker{display:none}
+.ascent-log>summary span{font-size:14px;font-weight:700;margin-left:auto;color:var(--mountain)}
+.ascent-log[open]>summary svg{transform:rotate(180deg)}
+.ascent-log ol{margin:0 0 10px;padding:0;list-style:none}
+.log-labels,.ascent-log>ol>li{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr) auto;align-items:center;gap:8px}
+.log-labels{color:var(--atlas-muted);font-size:13px;font-weight:700;padding-block:6px}
+.ascent-log>ol>li{min-height:45px;border-top:1px solid color-mix(in srgb,var(--atlas-line) 55%,transparent);font-size:14px}
+.ascent-log>ol>li>span,.log-labels>span:nth-child(3){text-align:right;width:80px}
+.log-word,.log-point{display:flex;align-items:center;gap:8px;min-width:0}
+.log-point i{width:11px;height:11px;border:1px solid var(--atlas-text);border-radius:50%;flex:none}
+.log-word>span:not(.word-meaning){font-weight:800;color:var(--mountain);white-space:nowrap}
+.ascent-log .word-meaning summary{font-size:16px;gap:5px}
+.log-word:has(details[open]){grid-column:1/-1;display:block}
+.ascent-log .word-meaning-body{padding-left:8px}
+.ascent-log>ol>li:has(details[open]){padding-bottom:10px}
+.ascent-log>ol>li:has(details[open])>span{grid-column:3}
+.atlas-daily .atlas-results:has(.score-compare) .daily-result-stats{padding-block:8px;margin-bottom:6px}
+.atlas-daily .atlas-results:has(.score-compare) .daily-again{margin:14px auto 10px}
+@media(max-width:899px){
+ .daily-finale:has(.score-compare) .pose-gallery{height:clamp(166px,26svh,268px)}
+ .atlas-daily .daily-finale:has(.score-compare) .atlas-results{margin-top:6px}
+}
+@media(max-width:590px){
+ .score-compare{margin-top:10px}
+ .score-landscape{padding:24px 9px 23px}
+ .score-hills{--height:60px}
+ .compare-summary{font-size:13px}
+ .compare-head h4{font-size:20px}
+ .compare-head>div{gap:0}
+ .atlas-daily .compare-head button{font-size:13px;padding:0 5px}
+ .ascent-log>ol>li>span,.log-labels>span:nth-child(3){width:59px}
+ .log-labels,.ascent-log>ol>li{font-size:13px;gap:5px}
+ .log-point,.log-word{gap:4px}
+ .log-word{flex-wrap:wrap}
+ .ascent-log .word-meaning summary{font-size:14px}
+ .ascent-log .word-meaning summary svg{width:12px}
+}
+html[data-effects=low] :is(.score-hills>svg,.score-pin i){animation:none}
+

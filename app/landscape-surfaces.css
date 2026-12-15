@@ -1,0 +1,168 @@
+/* Let one layer of the sky and grass show through each reading surface.
+   The paper ink on the logo, game tiles and player pieces stays opaque. */
+html:root[data-theme] {
+  --landscape-sheet: rgb(238 250 246 / 79%);
+  --landscape-overlay: rgb(238 250 246 / 87%);
+  --landscape-line: #133d4552;
+  --landscape-muted: #24494b;
+  --landscape-accent: #094b3b;
+  --landscape-danger: #8a241f;
+  --landscape-wash: #103e4210;
+  --landscape-field: #ffffff45;
+  --landscape-soften: blur(9px) saturate(108%);
+  --landscape-shadow: 0 12px 36px #041e3521;
+}
+html:root[data-theme=dark] {
+  --landscape-sheet: rgb(5 38 52 / 78%);
+  --landscape-overlay: rgb(5 38 52 / 86%);
+  --landscape-line: #f5e3ad54;
+  --landscape-muted: #d6e8e6;
+  --landscape-accent: #a2f5c9;
+  --landscape-danger: #ffd0c8;
+  --landscape-wash: #eef9ed12;
+  --landscape-field: #05253759;
+}
+
+/* Use a denser scrim if text behind a menu can't be defocused. */
+html:root[data-theme][data-effects=low] {
+  --landscape-soften: none;
+  --landscape-overlay: color-mix(in srgb, var(--atlas-surface) 97%, transparent);
+}
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  html:root[data-theme] {
+    --landscape-soften: none;
+    --landscape-overlay: color-mix(in srgb, var(--atlas-surface) 97%, transparent);
+  }
+}
+@media (prefers-reduced-transparency:reduce), (prefers-contrast:more), (forced-colors:active) {
+  html:root[data-theme], html:root[data-theme][data-effects=low] {
+    --landscape-sheet: var(--atlas-surface);
+    --landscape-overlay: var(--atlas-surface);
+    --landscape-muted: var(--atlas-text);
+    --landscape-line: var(--atlas-text);
+    --landscape-soften: none;
+  }
+}
+
+/* Standalone guides and privacy use the same background as the in-game guide. */
+body:has(> main:is(.search-guide, .analytics-shell, .moderation-shell)) > .atlas-landscape {
+  display: block;
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: #165991 url('/meadow.webp') center / cover no-repeat;
+}
+body:has(> main:is(.search-guide, .analytics-shell, .moderation-shell)) > .atlas-landscape::after {
+  background: #0b273d70;
+}
+
+/* Scope the legacy surface aliases to these containers. Inner rows and
+   controls can share the outer wash without piling opaque fills on top. */
+.shell main > :is(.community-hub, .leaderboard.panel, .guide.panel, .home-screen-guide),
+main:is(.search-guide.panel, .analytics-shell, .moderation-shell),
+.shell .modal-backdrop .modal.panel,
+body .atlas-daily :is(.daily-trail.atlas-plate, dialog.atlas-help, .atlas-streak .play-streak),
+body .shell > header .header-controls > .mobile-menu > div,
+body .audio-controls .audio-mixer {
+  --atlas-surface: var(--landscape-field);
+  --surface: var(--landscape-field);
+  --surface-soft: var(--landscape-wash);
+  --atlas-wash: var(--landscape-wash);
+  --atlas-line: var(--landscape-line);
+  --line: var(--landscape-line);
+  --outline: var(--landscape-line);
+  --atlas-rule: 1px solid var(--landscape-line);
+  --atlas-muted: var(--landscape-muted);
+  --muted: var(--landscape-muted);
+  --green: var(--landscape-accent);
+  --atlas-success: var(--landscape-accent);
+  --coral: var(--landscape-danger);
+  background: var(--landscape-sheet);
+  border-color: var(--landscape-line);
+  box-shadow: var(--landscape-shadow);
+  -webkit-backdrop-filter: var(--landscape-soften);
+  backdrop-filter: var(--landscape-soften);
+}
+
+main.moderation-shell { padding-top: 20px }
+main:is(.analytics-shell, .moderation-shell) { border-radius: var(--radius-panel) }
+:is(.analytics-shell, .moderation-shell) :is(.analytics-card, .analytics-stat, .analytics-controls select, input, textarea) {
+  background-color: var(--landscape-field);
+}
+.shell .community-hub :is(.watch-table, .watch-trail, .watch-players),
+.shell .leaderboard :is(.full-leaderboard, .ladder-footer),
+.shell .leaderboard .ladder-row:not(.ladder-you):not(:hover),
+body .shell > header .mobile-menu nav {
+  background: transparent;
+}
+.shell .leaderboard .ladder-pinned {
+  background: var(--landscape-overlay);
+  -webkit-backdrop-filter: var(--landscape-soften);
+  backdrop-filter: var(--landscape-soften);
+}
+.shell .community-hub :is(.watch-center, .watch-heading),
+.shell .modal :is(.reward-showcase, .lesson-board),
+.shell .modal .profile-look .look-showcase {
+  background-color: #0c4940e8;
+}
+.shell .modal :is(.motion-control, .profile-name, .recovery-settings, .player-safety, .lesson-form) :is(input, select, textarea),
+.shell .community-hub .watch-player,
+.shell .community-hub .watch-trail ol li {
+  background: var(--landscape-field);
+}
+
+/* Popovers sit directly over typography, so increase the tint slightly. */
+.shell .modal-backdrop .modal.panel,
+body .atlas-daily dialog.atlas-help,
+body .shell > header .header-controls > .mobile-menu > div,
+body .audio-controls .audio-mixer,
+body .atlas-daily :is(.atlas-alert, .sky-exit .secondary),
+body .shell main > .connection-status.connection-waiting {
+  background: var(--landscape-overlay);
+}
+body .audio-controls .audio-mixer { --audio-surface: var(--landscape-field) }
+body .shell > header .header-controls :is(.profile, .mobile-menu > summary) {
+  background: #dffaff21;
+  color: #fffdf4;
+  border-color: #f3fff7a1;
+}
+body .shell > header .header-controls :is(.profile, .mobile-menu > summary):hover {
+  background: #dffaff40;
+}
+body .shell > header .mobile-menu .tile-navigation-compact button.tile-nav-item:is(.selected,:hover) {
+  background: var(--landscape-wash);
+  color: var(--atlas-text);
+}
+body .shell footer { background: #072f35d9 }
+body .shell :is(.modal, .audio-mixer) option, .atlas-day-header .audio-mixer option {
+  background: var(--canvas);
+  color: var(--atlas-text);
+}
+
+/* A lighter cut of the same material, next to the green play button. */
+.atlas-dock .atlas-actions .atlas-multi,
+body .atlas-daily :is(.atlas-name,.atlas-practice) button.primary {
+  color: var(--atlas-text);
+  background: var(--landscape-sheet);
+  border-color: #fff6d494;
+  box-shadow: inset 0 0 0 3px #ffffff16, inset 0 0 0 4px var(--landscape-line), 0 3px 0 #062c32a6;
+  -webkit-backdrop-filter: var(--landscape-soften);
+  backdrop-filter: var(--landscape-soften);
+}
+body .atlas-daily :is(.atlas-name,.atlas-practice) button.primary { text-shadow: none }
+body .atlas-daily :is(.daily-trail.atlas-plate, dialog.atlas-help, .atlas-streak .play-streak) {
+  outline: none;
+}
+body .atlas-daily :is(.daily-trail.atlas-plate, dialog.atlas-help, .atlas-streak .play-streak):focus-visible {
+  outline: 2px solid var(--atlas-text);
+  outline-offset: 3px;
+}
+body .atlas-daily .atlas-alert { color: var(--landscape-danger) }
+body .shell main > .home-screen-guide { color: var(--atlas-text) }
+
+html[data-theme=dark] body .shell>header .header-controls>.sound.theme-toggle[aria-pressed=true] {
+  background:#0c334998;
+  border-color:#ffdfa3ae;
+  color:#ffdf99;
+}

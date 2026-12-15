@@ -1,0 +1,134 @@
+/* The illustrated sky keeps its original viewBox and its cinematic landing
+   position. Only the twelve places on its axis receive pointer events. */
+.lotus-home {
+  position:absolute; inset:0; container-type:size; pointer-events:none;
+}
+.lotus-home .lotus-axis {
+  position:absolute; top:50%; left:50%; translate:-50% -50%;
+  height:min(102cqh, 117.34694cqw); width:54px;
+}
+.lotus-home button.lotus-point {
+  position:absolute; left:0; width:100%; padding:0; margin:0;
+  pointer-events:auto; cursor:pointer; min-height:0;
+  appearance:none; background:none; border:0; box-shadow:none; transform:none;
+  -webkit-tap-highlight-color:transparent; outline:none;
+}
+.lotus-home button.lotus-point:focus-visible {outline:none; box-shadow:none}
+.lotus-point:focus-visible::before {
+  content:""; position:absolute; top:var(--center); left:50%; translate:-50% -50%;
+  width:30px; height:30px; border-radius:50%; border:2px solid #fff4ba;
+  box-shadow:0 0 0 2px #052639;
+}
+.lotus-home .ascent-jewel {opacity:1; transform:scale(.86)}
+.lotus-home .ascent-point:is([data-highlight],[data-chosen]) .ascent-jewel {
+  transform:scale(1.22) rotate(15deg);
+  filter:drop-shadow(0 0 3px #fff5bc) drop-shadow(0 0 7px #fff7a9);
+}
+.lotus-home .ascent-point .ascent-radiance {
+  transition:opacity .24s ease, transform .36s ease;
+  transform:scale(.55);
+}
+.lotus-home .ascent-point:is([data-highlight],[data-chosen]) .ascent-radiance {
+  opacity:.94; transform:scale(1.1);
+}
+.lotus-home .ascent-point[data-chosen] .ascent-jewel {
+  transform:scale(1.3); animation:lotus-turn .66s cubic-bezier(.18,.77,.16,1);
+}
+.lotus-home .ascent-point[data-chosen] .ascent-radiance {
+  animation:lotus-light var(--breath) ease-in-out infinite;
+}
+@keyframes lotus-turn {from{transform:scale(.84) rotate(-85deg)}65%{transform:scale(1.5) rotate(5deg)}}
+@keyframes lotus-light {50%{transform:scale(1.36);opacity:.77}}
+.lotus-home .ascent-rest,.lotus-home .ascent-gesture {transition:opacity .16s ease-out .4s}
+.lotus-home[data-open=true] :is(.ascent-rest,.ascent-gesture) {transition-delay:0s}
+.lotus-home[data-open=true] .ascent-rest,.lotus-home[data-open=false] .ascent-gesture {opacity:0}
+
+.lotus-label {
+  position:absolute; left:calc(50% + clamp(32px,11cqh,78px)); top:var(--center);
+  translate:0 -50%; display:block; width:max-content; max-width:calc(50cqw - 46px);
+  padding:5px 12px; color:#fff8e6; font:650 14px/1.35 var(--atlas-body);
+  background:#072d38f5; border:1px solid #ffe6a994; border-radius:6px;
+  box-shadow:0 2px 8px #09293130; pointer-events:none;
+  animation:lotus-name .17s ease-out;
+}
+.lotus-label::before,.lotus-label::after {
+  content:""; position:absolute; top:50%; right:100%; translate:0 -50%;
+  width:calc(clamp(32px,11cqh,78px) - 16px); height:1px;
+  background:#ffefbb; box-shadow:0 1px 3px #44360770;
+}
+.lotus-label::after {
+  width:6px; height:6px; right:calc(100% - 3px); rotate:45deg;
+  background:var(--tone); border:1px solid #fff0b7;
+}
+@keyframes lotus-name {from{opacity:0;transform:translateX(-6px)}}
+
+.lotus-home .lotus-note {
+  position:absolute; top:50%; translate:0 -50%; pointer-events:auto; text-align:left;
+  width:clamp(294px,24cqw,342px);
+  left:calc(50% + min(46cqh + 20px,50cqw - clamp(294px,24cqw,342px) - 18px));
+  padding:19px 20px 4px; border-radius:10px;
+  background:#082c39;
+  background:radial-gradient(ellipse at 0 0,color-mix(in srgb,var(--tone) 17%,transparent),transparent 72%),
+    linear-gradient(112deg,#062c34f7,#071f2eea);
+  color:#fff8e6; border:1px solid #ffe39dba;
+  box-shadow:0 9px 25px #031d324d;
+  animation:lotus-open .32s cubic-bezier(.15,.75,.18,1) both;
+}
+@keyframes lotus-open {from{opacity:0;transform:translateY(8px) scale(.98)}}
+.lotus-reading {animation:lotus-read .26s ease-out both}
+@keyframes lotus-read {from{opacity:.2;transform:translateY(4px)}}
+.lotus-title {display:flex;align-items:center;gap:12px;margin-right:22px}
+.lotus-title .award-seal {width:47px;height:47px;flex:none;overflow:visible}
+.lotus-title span {
+  font:750 11px/1.3 var(--atlas-body); text-transform:uppercase; letter-spacing:.16em; color:#ffdf94;
+}
+.lotus-home .lotus-note h2 {
+  font:400 clamp(25px,2cqw,31px)/1.1 var(--atlas-display);
+  color:#fff8e6; margin:1px 0 0; letter-spacing:-.015em;
+}
+.lotus-home .lotus-note strong {
+  display:block; font:750 15px/1.3 var(--atlas-body); margin:15px 0 4px;
+  color:#fff2c7; color:color-mix(in srgb,var(--tone) 46%,#fffce8);
+}
+.lotus-home .lotus-note p {
+  margin:0 0 12px; font:450 15px/1.42 var(--atlas-body); color:#f4f5eb; text-wrap:pretty;
+  min-height:4.26em;
+}
+.lotus-note button {
+  display:inline-flex; align-items:center; justify-content:center; padding:0; min-height:44px; min-width:44px;
+  background:none; gap:5px; border:none; color:#fff5cd; font:650 14px var(--atlas-body); cursor:pointer;
+}
+.lotus-note button:hover {color:#ffcf65}
+.lotus-note .lotus-close {position:absolute;right:2px;top:2px;z-index:1}
+.lotus-steps {display:flex;justify-content:space-between;align-items:center;border-top:1px solid #ffeeae45}
+.lotus-steps button:first-child {margin-left:-5px}
+.lotus-steps button:last-child {margin-right:-5px}
+.lotus-steps span {width:6px;height:6px;rotate:45deg;background:var(--tone);border:1px solid #fff2be}
+.lotus-steps svg {transition:translate .18s ease}
+.lotus-steps button:first-child:hover svg {translate:-3px 0}
+.lotus-steps button:last-child:hover svg {translate:3px 0}
+@media(max-width:940px),(max-aspect-ratio:6/5) {
+  /* Expand below the figure so its targets stay under the player's finger. */
+  .atlas-daily[data-stage=ready] .atlas-poster:has(.lotus-note) {
+    --note-space:228px;
+    height:calc(100svh - var(--mast) + var(--note-space));
+    min-height:calc(560px + var(--note-space));
+  }
+  .atlas-poster:has(.lotus-note) .atlas-dock {margin-top:var(--note-space)}
+  .lotus-home .lotus-note {
+    top:calc(100% + 4px); left:50%; translate:-50% 0;
+    width:min(100%,370px); padding:13px 16px 2px;
+  }
+  .lotus-home .lotus-note strong {margin-top:9px}
+  .lotus-home .lotus-note p {font-size:14px; margin-bottom:9px}
+  .lotus-title .award-seal {width:42px;height:42px}
+  .lotus-label {left:calc(50% + 28px);padding-inline:8px;font-size:13px}
+  .lotus-label::before {width:14px}
+}
+@media(max-width:600px) {
+  .atlas-daily[data-stage=ready] .atlas-poster:has(.lotus-note) {min-height:calc(530px + var(--note-space))}
+}
+@media(max-width:355px) {
+  .atlas-daily[data-stage=ready] .atlas-poster:has(.lotus-note) {--note-space:250px}
+}
+html[data-effects=low] .lotus-home * {animation:none!important; transition:none!important}

@@ -37,6 +37,19 @@ try{
  click('Skip tutorial');assert.equal(done,2);nodes(tree).find(n=>n.props?.['aria-label']==='Close tutorial').props.onClick();assert.equal(cancelled,1);
  assert(tutorialAnswer(0,'elephant').includes('For this practice'));assert(tutorialAnswer(0,'').includes('hint'));assert(!tutorialAnswer(3,'ag').startsWith('Accepted'));
  const css=fs.readFileSync('app/onboarding.css','utf8');assert(css.includes('prefers-reduced-motion:reduce'));assert(css.includes('html[data-motion=reduced]'));assert(css.includes('@media(max-width:480px)'));assert(css.includes('font-size:16px'));assert(!fs.readFileSync('app/first-game-tutorial.tsx','utf8').includes('fetch('));
- const home=fs.readFileSync('app/page.tsx','utf8');assert(home.includes('sound={sound} onToggleSound={toggleSound}'));assert(home.indexOf('<MenuPlayButton')<home.indexOf('className="quick-settings"'));assert(home.includes('<ArenaWelcome '));assert(home.includes("onTutorial={()=>setPendingTutorial('preview')}"));const welcome=require('../app/arena-welcome.tsx').default;let opened=0;const welcomeTree=welcome({avatar:{},name:'Learner',setup:null,onCustomize(){},onTutorial(){opened++},onRules(){}});const guidedRound=nodes(welcomeTree).find(n=>n.type==='button'&&text(n).includes('Play a guided round'));assert(guidedRound,'The current menu exposes the guided round');guidedRound.props.onClick();assert.equal(opened,1);
+ const home=fs.readFileSync('app/page.tsx','utf8');
+ assert(home.includes('sound={sound} onToggleSound={toggleSound}'));
+ assert(home.includes('<ArenaWelcome '));
+ assert(home.includes("onTutorial={()=>setPendingTutorial('preview')}"));
+ const welcome=require('../app/arena-welcome.tsx').default;
+ let opened=0;
+ const setup=React.createElement('section',{id:'test-setup'});
+ const welcomeTree=welcome({avatar:{},name:'Learner',setup,onCustomize(){},onTutorial(){opened++},onRules(){}});
+ const menu=nodes(welcomeTree);
+ const guidedRound=menu.find(n=>n.type==='button'&&text(n).includes('Play a guided round'));
+ assert(guidedRound,'The current menu exposes the guided round');
+ const setupPosition=menu.findIndex(n=>n.props?.id==='test-setup');
+ assert(setupPosition>=0 && setupPosition<menu.indexOf(guidedRound),'Match setup remains ahead of the optional tutorial');
+ guidedRound.props.onClick();assert.equal(opened,1);
  console.log('PASS: guided entry, hint focus, invalid retry, acceptance, all four lessons, silent countdown, heart loss, timer cleanup, Back/Skip/Close/Done, existing sound binding, and narrow/reduced-motion style guards. Simulated interactions, not browser layout.');
 }finally{effects.forEach(e=>e?.cleanup?.());Object.assign(React,original);globalThis.setInterval=originalInterval;globalThis.clearInterval=originalClear;Date.now=originalNow;delete globalThis.document}

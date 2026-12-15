@@ -24,10 +24,12 @@ One D1 state row uses optimistic compare-and-swap revisions to make queue pairin
 Use `npm run dev` through the Sites development workflow. Run `node tests/game.test.mjs` for engine and in-memory SQLite API tests. Run `npm run db:generate` after schema changes and the Sites build helper for deployment. Apply local D1 migrations before local play.
 
 ## Access
-The initial deployment is owner-private. Other players need access before online matchmaking can pair separate people. Practice can be played immediately. Browser QA was unavailable in the build environment; build and automated logic/API tests were used.
+Online matchmaking pairs players with access to the same site. Practice is available immediately against bots.
 
 ## Daily-first home screen
-The homepage embeds Daily Chain in a full-width green game screen. Each daily attempt has a fixed 15-second deadline for 12 words; accepted answers, heart losses, and reconnects never extend it. The shared bomb clock and procedural battle audio accelerate as time runs out. Multiplayer setup appears below in outlined player-count, ranked/casual, host, and join panels. Daily results show elapsed server time and the optional play streak, with social links and a PNG share/download option for Instagram.
+The homepage and /daily use Sunlit Atlas. Link 12 words to win, then continue on the same clock until timeout, loss of both hearts, or a manual finish. The timer starts at 20 seconds. An accepted 6–8 letter word adds one second and a 9+ letter word adds two. Reaching 12 preserves the win and its timestamp. Results retain total words and full elapsed time separately from time to goal. Each play day starts at noon Eastern. There are two attempts per language, subject to the existing administrator exception.
+
+See [Sunlit Atlas](docs/Sunlit-Atlas.md) for the visual and audio system, motion settings and the pineapple rollback checkpoint.
 
 ### Connection and input responsiveness
 Routine Daily Chain status requests are read-only until the deadline expires. User actions supersede background requests, and the countdown/audio run in an isolated component so ten clock updates per second do not rerender the input. Daily input clears immediately on submission while preserving the next draft; failures restore the submitted text only if the field is empty. Daily polling runs every five seconds, live match snapshots every 500 ms, and opponent preview reads every 250 ms, with latest-only draft sends. Connection warnings allow the normal idle polling interval and a slow request, remain quiet when healthy, and show actual offline/sustained delays.

@@ -1,4 +1,5 @@
-import {dailyDate,type Language} from './daily';
+import {dailyDate,type DailyRun,type Language} from './daily';
+import type {State} from './game';
 
 export type ChainCounts = {starts:number; retries:number; ended:number; solved:number; words:number};
 type ChainDay = {players:number; languages:Partial<Record<Language,ChainCounts>>};
@@ -14,7 +15,27 @@ export function chainBucket(tracking:ChainAnalytics,date:string,language:Languag
   return {bucket,counts:bucket.languages[language] ??= empty()};
 }
 
-export function dailyChainReport(tracking:ChainAnalytics|undefined, days:number, now:number) {
+export function recordChainEnd(tracking: ChainAnalytics | undefined, run: DailyRun) {
+  const counts = tracking?.days[run.date]?.languages[run.language];
+  if (!run.analyticsTracked || !counts) return;
+  counts.ended++;
+  counts.words += run.words.length;
+  if (run.completed) counts.solved++;
+}
+
+export function dailyChainReport(tracking:ChainAnalytics|undefined, days:number, now:number, profiles?:State['profiles']) {
+  // A tab can close after the goal without sending the final poll. Include
+  // these expired attempts in a read-only copy until the next visit saves them.
+  // Keep the original start-only treatment for unsolved, abandoned runs.
+  if (tracking && profiles) {
+    tracking = structuredClone(tracking);
+    for (const profile of Object.values(profiles)) {
+      if (!profile.daily) continue;
+      for (const run of Object.values(profile.daily)) {
+        if (run?.completed && !run.finished && now >= run.deadline) recordChainEnd(tracking, run);
+      }
+    }
+  }
   const end = Date.parse(dailyDate(now));
   const totals = empty();
   const byLanguage = languages.map(language=>({language,...empty()}));

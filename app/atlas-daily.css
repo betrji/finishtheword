@@ -1,0 +1,551 @@
+/* Keep a clear vertical axis down the page from the title through the twelve stars. */
+body section.atlas-daily{
+ position:relative;width:100%;max-width:none;margin:0;padding:0 0 env(safe-area-inset-bottom);
+ text-align:center;color:var(--atlas-paper);background:none;isolation:isolate;
+}
+.atlas-poster{
+ height:calc(100svh - var(--mast));min-height:560px;
+ display:grid;grid-template-rows:auto minmax(0,1fr) auto;
+ justify-items:center;padding:clamp(16px,3.5svh,50px) 16px clamp(20px,4.5svh,70px);
+}
+.atlas-heading{position:relative;z-index:1;max-width:100%;text-shadow:0 2px 6px #05243f70}
+body .atlas-daily .atlas-heading h1{
+ display:flex;align-items:center;justify-content:center;gap:.19em;margin:0;
+ font:400 clamp(68px,min(8vw,11svh),130px)/1 var(--atlas-display);
+ letter-spacing:-.042em;color:var(--atlas-paper);
+}
+.atlas-heading h1 em{font-weight:400}
+.atlas-heading h1:before,.atlas-heading h1:after{
+ content:"";width:.93em;height:.44em;margin:0 .14em;
+ background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 92 44'%3E%3Cpath fill='%23ffdc80' d='M64 22q16 -1 17 -21q1 20 11 21q-10 1 -11 21q-1 -20 -17 -21M0 22l59 -1v2ZM47 8q4 0 5 -7q0 7 5 7q-5 1 -5 7q-1 -6 -5 -7M35 34q4 0 4 -5q0 5 4 5q-4 0 -4 5q0 -5 -4 -5'/%3E%3C/svg%3E") center center/contain no-repeat;
+}
+.atlas-heading h1:after{transform:scaleX(-1)}
+.atlas-heading p{
+ color:var(--atlas-paper);font:500 clamp(16px,1.45vw,22px)/1.4 var(--atlas-body);margin:12px 0 0;
+ text-shadow:0 1px 4px #0a3047,0 0 12px #0a304785;letter-spacing:.005em
+}
+.atlas-heading p strong{font-weight:750}
+.atlas-sky{width:100%;height:100%;position:relative;min-height:0;min-width:0;padding:6px 0}
+.atlas-daily .atlas-sky .daily-ascent{position:absolute;inset:1% 0;margin:auto;height:98%;width:100%;aspect-ratio:auto}
+.atlas-daily[data-stage=ready] .atlas-sky .daily-ascent{height:102%;inset:-1% 0}
+.atlas-dock{position:relative;z-index:3;width:min(100%,560px)}
+.atlas-actions,.atlas-options,.atlas-retry{display:flex;align-items:center;justify-content:center;gap:16px}
+.atlas-dock .atlas-actions :is(button,a){
+ min-width:216px;min-height:60px;padding:12px 28px;display:inline-flex;justify-content:center;
+ align-items:center;gap:12px;font:700 19px/1.25 var(--atlas-body);letter-spacing:-.015em;
+ color:var(--atlas-ink);background:var(--atlas-paper);border:1px solid var(--atlas-ink);border-radius:8px;
+ box-shadow:inset 0 0 0 4px var(--atlas-paper),inset 0 0 0 5px #c0b692,0 3px 0 #0b3731,0 6px 20px #082e3736;
+ transition:transform var(--atlas-motion),filter var(--atlas-motion);text-shadow:none;
+}
+.atlas-dock .atlas-actions .atlas-start{
+ min-width:252px;color:var(--atlas-paper);border-color:#fff1ac;background:var(--atlas-green);
+ box-shadow:inset 0 0 0 4px var(--atlas-green),inset 0 0 0 5px #eccb74,0 3px 0 #082f29,0 6px 20px #082e3736;
+}
+.atlas-start svg{color:var(--atlas-gold)}
+.atlas-dock .atlas-actions :is(button,a):hover{transform:translateY(-2px);filter:brightness(1.1)}
+.atlas-dock .atlas-actions :is(button,a):active{transform:translateY(2px)}
+.atlas-dock .atlas-actions :is(button,a):focus-visible{outline-color:white}
+.atlas-options{margin-top:14px;gap:20px}
+.atlas-options:before{content:"";height:16px;width:1px;background:#fff8e68a}
+.atlas-language{position:relative;order:-1}
+.atlas-options>button,.atlas-language,.atlas-back{
+ min-height:44px;background:transparent;display:inline-flex;align-items:center;gap:8px;padding:0;
+ font:600 16px var(--atlas-body);color:inherit;text-shadow:0 1px 3px #082b24,0 0 10px #082b248a;
+}
+.atlas-daily .atlas-language select{
+ display:block;background:none;border:none;box-shadow:none;color:inherit;text-shadow:inherit;
+ padding:0 22px 0 26px;margin:0;width:auto;min-height:44px;font:inherit;appearance:none;cursor:pointer;
+}
+.atlas-language select option{color:var(--atlas-text);background:var(--atlas-surface)}
+.atlas-language svg{position:absolute;left:0;pointer-events:none;filter:drop-shadow(0 1px 2px #0c231b70)}
+.atlas-language svg:last-child{left:auto;right:0}
+.atlas-options :is(button,.atlas-language):hover,.atlas-back:hover{color:#ffdc80}
+.atlas-daily .atlas-plate,.atlas-streak .play-streak{
+ margin-inline:auto;width:100%;padding:20px 24px;
+ background:var(--atlas-surface);color:var(--atlas-text);box-shadow:var(--atlas-depth);
+ border:1px solid var(--atlas-ink);border-radius:10px;outline:1px solid var(--atlas-line);outline-offset:-6px;
+}
+.atlas-daily .atlas-plate :is(h2,h3){font:400 clamp(25px,2.2vw,35px)/1.1 var(--atlas-display);margin:0 0 10px;color:var(--atlas-text)}
+.atlas-plate :is(p,small){color:var(--atlas-muted)}
+.atlas-plate .primary:not(.menu-play){background:var(--atlas-green);border:1px solid #0a4536;color:var(--atlas-paper);font-size:16px;min-height:46px;padding:10px 20px;display:inline-flex;align-items:center;justify-content:center;gap:7px;border-radius:8px}
+.atlas-plate .primary:hover:enabled{background:#0c4839}
+.atlas-plate .primary:disabled{opacity:.67}
+.atlas-plate .secondary{border:var(--atlas-edge);border-radius:8px;padding:10px 16px;display:inline-flex;align-items:center;justify-content:center;color:var(--atlas-text);background:var(--surface)}
+.atlas-daily dialog.atlas-help{max-width:min(480px,100% - 32px);text-align:left;padding:0;max-height:88dvh}
+.atlas-help>div{padding:28px}
+.atlas-help::backdrop{background:#061d28b3}
+.atlas-help button[aria-label]{color:inherit;float:right;background:none;width:44px;height:44px;margin:-8px -8px 0 8px}
+.atlas-help .atlas-example{font:italic 24px var(--atlas-display);color:var(--atlas-success)}
+.atlas-daily:not([data-stage=ready]) .atlas-poster{padding-block:14px;gap:8px;min-height:480px;height:calc(100dvh - var(--mast))}
+body .atlas-daily:not([data-stage=ready]) .atlas-heading h1{font-size:clamp(36px,min(6vw,6svh),72px)}
+.atlas-daily:not([data-stage=ready]) .atlas-heading p{font-size:18px;margin-top:4px}
+.atlas-lives{display:flex;color:var(--atlas-danger);gap:6px;animation:atlas-pulse .38s ease-out}
+@keyframes atlas-pulse{50%{opacity:.5;transform:translateY(-3px)}}
+.atlas-prompt{position:relative;margin:8px auto;font-weight:550;font-size:17px;line-height:1.3;animation:daily-practice-arrive .28s ease-out both}
+.atlas-prompt b{display:inline-block;max-width:45%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;vertical-align:bottom}
+.atlas-sky .daily-start-cue{background:radial-gradient(circle,#0b302cdd,transparent 55%)}
+.atlas-sky .daily-start-cue strong{font-weight:400;text-shadow:0 3px #825611,0 6px 16px #0b302c}
+.atlas-daily .atlas-results,.atlas-daily .daily-trail,.atlas-streak{width:min(640px,100% - 32px);margin:24px auto}
+.atlas-results .result-card{padding:0;border:none;background:none;margin:0;width:100%;box-shadow:none}
+.atlas-results .result-card-title{color:var(--atlas-muted)}
+.atlas-results .result-card h3{font-size:38px;margin:8px auto}
+.atlas-results .result-socials{flex-wrap:wrap}
+.atlas-retry{flex-wrap:wrap;margin:12px auto;gap:10px}
+.atlas-retry .atlas-language{order:2;text-shadow:none}
+.atlas-daily .daily-trail ol{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;padding:0;list-style:none}
+.atlas-daily .daily-trail li{color:inherit;background:none;font:600 17px var(--atlas-body);padding:0;max-width:100%;overflow-wrap:anywhere}
+.atlas-streak .play-streak{margin:0;display:block;padding:16px;font-size:15px}
+.atlas-streak .play-streak :is(p,label,summary,small){color:var(--atlas-text);font-size:14px;margin:4px auto}
+.atlas-streak .play-streak .daily-rules{margin:6px auto;color:var(--atlas-muted)}
+.atlas-alert{padding:12px 18px;background:var(--surface);color:var(--atlas-danger);font-weight:600;border-radius:8px}
+.atlas-alert button{background:none;color:inherit;text-decoration:underline}
+@media(max-width:600px){
+ .atlas-poster{padding:clamp(23px,5.3svh,54px) 12px max(20px,4svh);min-height:530px}
+ body .atlas-daily .atlas-heading h1{font-size:clamp(44px,13vw,72px)}
+ .atlas-heading h1:before,.atlas-heading h1:after{width:.7em;margin:0}
+ .atlas-heading p{font-size:17px;margin:10px auto 0}
+ .atlas-heading p span{display:block}
+ .atlas-actions{flex-direction:column;gap:12px}
+ .atlas-dock .atlas-actions :is(button,a){min-height:54px;width:min(300px,88%);padding:10px 14px;font-size:18px;min-width:0}
+ .atlas-options{gap:16px;margin-top:8px}
+ .atlas-options>button,.atlas-language{font-size:15px}
+ .atlas-daily .atlas-plate{padding:16px}
+ .atlas-daily .atlas-plate .primary{padding:8px 12px}
+ .atlas-prompt{margin:6px auto}
+ .atlas-daily:not([data-stage=ready]) .atlas-poster{padding:12px 8px;min-height:min(440px,100dvh - var(--mast))}
+}
+@media(max-height:620px){
+ .atlas-daily:not([data-stage=ready]) .atlas-heading h1{display:none}
+ .atlas-daily:not([data-stage=ready]) .atlas-poster{min-height:300px;gap:2px;padding-block:3px}
+ .atlas-daily:not([data-stage=ready]) .atlas-heading p{font-size:16px}
+ .atlas-sky .ascent-name{font-size:13px}
+}
+@media(max-height:470px){
+ body:has(.atlas-daily:is([data-stage=playing],[data-stage=practice],[data-stage=name])) :is(.shell>header,.atlas-day-header){display:none}
+ .atlas-daily:not([data-stage=ready]) .atlas-poster{height:100dvh}
+ .atlas-daily:not([data-stage=ready]) .atlas-sky .daily-start-cue strong{font-size:50px}
+}
+
+body .atlas-daily .atlas-heading h1 em{font:italic 400 1em/1 var(--atlas-display);letter-spacing:-.05em;color:var(--atlas-paper);background:none;-webkit-text-fill-color:currentColor}
+body .atlas-daily .atlas-plate .primary{font-family:var(--atlas-body);font-weight:700}
+.atlas-poster{overflow-anchor:none}
+.atlas-daily .daily-ascent .ascent-name{font-weight:400}
+/* The next letter and native field are usable during the handoff. */
+.atlas-daily .atlas-game .atlas-prompt{display:flex;align-items:center;justify-content:center;gap:6px;animation:none}
+.atlas-prompt i{display:inline-block;font-style:normal}
+.atlas-prompt[data-linked=true] b i{animation:letter-sunlight .24s var(--relay-delay) ease-out}
+@keyframes letter-sunlight{40%{transform:translateY(-2px);color:#bc7000;text-shadow:0 1px 8px #ffdc74}}
+@keyframes gentle-miss{25%{transform:translateX(-3px)}70%{transform:translateX(2px)}}
+.atlas-daily .atlas-results .result-card{max-width:none;margin-inline:auto;animation:none}
+.atlas-daily .atlas-results .result-socials{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.atlas-daily .atlas-results .result-socials :is(a,button){font:650 14px var(--atlas-body);border-radius:6px;padding:4px;min-height:44px}
+.atlas-daily .atlas-results .result-share-intro{max-width:none}
+.atlas-daily .atlas-results .daily-result-stats b{font-size:clamp(26px,3vw,36px)}
+.atlas-daily .atlas-results .result-card dl .word-meaning{max-width:100%;width:max-content;margin:auto}
+.atlas-daily .atlas-results .result-card dl .word-meaning summary{gap:8px;overflow-wrap:anywhere}
+.atlas-daily .atlas-results:focus{outline:1px solid var(--atlas-line)}
+.atlas-daily .atlas-results .match-feedback{margin-bottom:0}
+.atlas-daily .daily-trail li{border:var(--atlas-edge);border-radius:6px;box-shadow:0 2px 0 var(--atlas-line);padding:4px 8px}
+.atlas-daily:not([data-stage=ready]) .atlas-poster{height:calc(var(--day-vh,100dvh) - var(--mast))}
+.atlas-daily[data-typing=true]:not([data-stage=ready]) .atlas-poster{height:var(--day-vh,100dvh);min-height:285px;gap:4px}
+body:has(.atlas-daily[data-typing=true]:is([data-stage=playing],[data-stage=practice],[data-stage=name])) :is(.shell>header,.atlas-day-header){display:none}
+.atlas-daily[data-typing=true] .atlas-heading h1{display:none}
+.atlas-daily[data-typing=true] .atlas-sky .daily-start-cue strong{font-size:50px}
+.atlas-daily[data-typing=true] .atlas-heading p{font-size:16px}
+@media(max-width:470px){
+ .atlas-daily .atlas-results .result-socials{grid-template-columns:repeat(2,1fr)}
+ .atlas-poster{min-height:485px}
+ .atlas-prompt b{max-width:38%}
+ .atlas-daily .atlas-results .atlas-retry{gap:6px}
+ .atlas-daily .atlas-results .atlas-retry .secondary{padding-inline:8px}
+}
+@media(max-width:360px){
+ .atlas-daily .atlas-actions :is(button,a){min-height:48px}
+ body .atlas-daily .atlas-heading h1{font-size:42px}
+ .atlas-daily .atlas-heading p{font-size:15px}
+ .atlas-poster{padding-top:20px;padding-bottom:9px}
+ .atlas-daily .atlas-plate .primary{font-size:14px;padding-inline:8px}
+}
+html[data-effects=low] .atlas-prompt :is(i,strong){animation:none}
+/* Keep the cue, time and entry on one axis. The ink wash is above the
+   atmosphere, behind the controls, and never cuts off the landscape. */
+body:has(.atlas-daily:is([data-stage=practice],[data-stage=name])) .atlas-landscape:after{
+ background:linear-gradient(#031c32ba,transparent 33%,transparent 48%,#062c27d4 82%,#031c1ade)
+}
+.atlas-daily[data-stage=playing] .atlas-poster{
+ position:relative;isolation:isolate;overflow:clip;grid-template-rows:minmax(0,1fr) auto auto;
+ padding-bottom:clamp(14px,5dvh,72px);gap:clamp(9px,1.8dvh,22px);
+}
+.atlas-daily[data-stage=playing] .atlas-sky{grid-area:1 / 1}
+.atlas-daily[data-stage=playing] .atlas-heading{grid-area:2 / 1;width:100%;z-index:5}
+.atlas-daily[data-stage=playing] .atlas-dock{grid-area:3 / 1}
+.atlas-daily[data-stage=playing] .atlas-poster:before{
+ content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+ background:linear-gradient(to top,#052a29eb,#03233bd1 180px,#072d45bd 302px,transparent 436px);
+}
+.atlas-daily[data-stage=playing] .atlas-game .atlas-prompt{margin-bottom:clamp(8px,1.5dvh,18px)}
+.atlas-daily[data-stage=playing] .sky-exit{position:relative;bottom:auto;width:max-content;margin:7px auto 0}
+.atlas-daily[data-stage=playing] .sky-exit .secondary{right:50%;translate:50% 0}
+.atlas-daily[data-stage=playing] .sky-exit summary{padding:9px 14px}
+.atlas-daily[data-stage=playing] .ascent-name{font-size:clamp(16px,1.6vw,24px)}
+.atlas-daily[data-stage=playing] :is(.star-score,.star-fortune,.atlas-game){transition:opacity .35s ease,translate .46s cubic-bezier(.2,.65,.14,1)}
+.star-stats[data-starting=true] :is(.star-score,.star-fortune){opacity:0;translate:0 5px}
+.atlas-daily[data-stage=playing] .atlas-game[data-countdown=true]{translate:0 6px}
+@media(min-width:820px),(min-width:660px) and (max-height:570px){
+ .atlas-daily[data-stage=playing] .atlas-poster{
+  grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:minmax(min-content,.91fr) minmax(min-content,1.09fr);
+  padding:0 max(3vw,(100vw - 1580px)/2);row-gap:clamp(18px,3.6dvh,42px);column-gap:1.5vw;
+ }
+ .atlas-daily[data-stage=playing] .atlas-poster:before{background:none}
+ body:has(.atlas-daily[data-stage=playing]) .atlas-landscape:after{
+  background:linear-gradient(100deg,transparent 23%,#06283f1a 34%,#03253ca6 52%,#05253dd4 72%,#08273bbd 92%,#062138a6),
+   linear-gradient(transparent 70%,#07282461 100%);
+ }
+ .atlas-daily[data-stage=playing] .atlas-heading{grid-area:1 / 2;align-self:end}
+ .atlas-daily[data-stage=playing] .atlas-dock{grid-area:2 / 2;align-self:start;max-width:100%;container-type:inline-size}
+ .atlas-daily[data-stage=playing] .atlas-sky{
+  grid-area:1 / 1 / 3 / 2;align-self:center;height:min(94%,54vw,940px)
+ }
+ .atlas-daily[data-stage=playing] .atlas-game .atlas-prompt{font-size:clamp(20px,1.72vw,28px);gap:.4em}
+ .atlas-daily[data-stage=playing] .sky-entry{--size:clamp(52px,8dvh,74px);--button:52px;gap:12px}
+ .atlas-daily[data-stage=playing] .sky-entry .sky-tiles{
+  --side:min(var(--size),calc((100cqw - var(--button) - 24px) / var(--chars) * .88));
+ }
+ .atlas-daily[data-stage=playing] .sky-instruction{font-size:clamp(16px,1.23vw,20px)}
+ .atlas-daily[data-stage=playing] .star-stats{--dial:clamp(108px,16dvh,164px);width:min(100%,560px);gap:clamp(4px,1vw,24px)}
+ .atlas-daily[data-stage=playing] .star-score b{font-size:clamp(26px,2.7vw,42px)}
+ .atlas-daily[data-stage=playing] .star-stats :is(.star-score,.star-fortune){font-size:clamp(14px,1.2vw,18px)}
+ .atlas-daily[data-stage=playing] .star-stats .atlas-lives svg{width:clamp(25px,2.4vw,36px);height:auto}
+ .atlas-daily[data-stage=playing] .sky-exit{margin-top:14px}
+ .atlas-daily[data-stage=playing] .sky-exit summary{font-size:16px}
+}
+@media(max-height:650px){
+ .atlas-daily[data-stage=playing] .atlas-poster{row-gap:6px;padding-block:5px}
+ .atlas-daily[data-stage=playing] .atlas-game .atlas-prompt{margin-bottom:4px}
+ .atlas-daily[data-stage=playing] .sky-exit{margin-top:0}
+ .atlas-daily[data-stage=playing] .sky-exit summary{padding:6px 10px}
+ .atlas-daily[data-stage=playing] .ascent-name{font-size:14px}
+}
+@media(max-height:540px){
+ .atlas-daily[data-stage=playing] .star-stats{--dial:76px}
+ .atlas-daily[data-stage=playing] .sky-entry{--size:42px;--button:44px;gap:2px 10px}
+}
+
+.atlas-daily[data-stage=playing] .atlas-dock{isolation:isolate}
+.atlas-daily[data-stage=playing] .atlas-sky .daily-start-go{
+ background:radial-gradient(closest-side,#0a312ca8,transparent);animation:clock-go .56s ease-out both
+}
+.atlas-daily[data-stage=playing] .daily-start-go strong{
+ font:400 clamp(48px,10dvh,98px)/1 var(--atlas-display);text-shadow:0 2px 6px #001a29,0 0 22px #002136;
+ color:var(--atlas-paper);animation:none
+}
+@keyframes clock-go{0%{opacity:0;transform:scale(.66)}32%{opacity:1;transform:scale(1.06)}60%{opacity:1;transform:none}100%{transform:translateY(-12px);opacity:0}}
+
+body .atlas-daily .atlas-heading h1.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+/* A gold scale around an opaque ink face. The sweep follows server time. */
+.star-stats{
+ display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;
+ gap:clamp(10px,2vw,32px);margin:auto;width:min(510px,100%);--dial:clamp(96px,13.8dvh,136px)
+}
+.star-score,.star-fortune{
+ display:grid;gap:4px;justify-items:center;color:#fffdf3;font-size:17px;line-height:1.24;
+ font-weight:700;text-shadow:0 2px 4px #03192b,0 0 12px #052c3e
+}
+.star-stats .star-score b{font:400 38px/1.1 var(--atlas-display);white-space:nowrap;animation:link-step .36s ease-out}
+@keyframes link-step{from{opacity:.68;transform:translateY(5px)}45%{color:#ffe692;transform:translateY(-2px)}}
+.star-stats .atlas-lives{gap:7px;color:#ff6c61;padding-block:5px;filter:drop-shadow(0 2px 2px #031925)}
+.star-stats .atlas-lives svg{stroke:#fff3ce;stroke-width:1.85}
+.star-stats .atlas-lives svg[fill=none]{fill:#061e37;stroke:#ffd6ca}
+.star-stats .dial-mount,.star-stats .daily-time-track{
+ display:flex;position:relative;align-items:center;justify-content:center;flex-direction:column;
+ height:var(--dial);width:var(--dial);padding:0;margin:0;overflow:visible;background:none;color:#fffdf2
+}
+.star-stats .dial-mount{pointer-events:none;z-index:2}
+.star-stats .star-clock{
+ --arc:#ffcf5c;--face:#072b3e;background:var(--face);border-radius:50%;
+ box-shadow:0 3px 11px #0520335e,inset 0 0 0 1px #021c33;transition:background-color .3s ease;
+ font-variant-numeric:tabular-nums;text-shadow:0 2px 3px #031a29;
+}
+.star-clock svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.star-clock .clock-gold,.star-clock .star-arc,.star-clock .clock-tick{stroke:var(--arc)}
+.star-clock .star-arc{transition:stroke-dashoffset 100ms linear,stroke 220ms ease}
+.star-clock .clock-hand{transform-origin:center;transition:transform 100ms linear}
+.star-clock .clock-tick{opacity:0;transform-origin:center;animation:clock-strike .5s ease-out}
+.star-clock[data-phase=closing]{--arc:#ffb64f;--face:#113040}
+.star-clock[data-phase=urgent]{--arc:#ff9258;--face:#522730}
+.star-clock[data-phase=final]{--arc:#ff9075;--face:#731f28}
+.star-clock:is([data-phase=urgent],[data-phase=final]) .clock-tick{animation:clock-strike .5s ease-out 2}
+.star-clock[data-phase=final] .clock-hand{r:4}
+.star-clock b{font:770 calc(var(--dial)*.283)/1 var(--atlas-body);letter-spacing:-.054em}
+.star-clock small{margin-top:.27em;font:750 clamp(10px,calc(var(--dial)*.1),13px)/1 var(--atlas-body);letter-spacing:.135em;color:#ffdf94}
+.star-clock[data-ready=true] b{font:400 calc(var(--dial)*.44)/1 var(--atlas-display);animation:count-seat .45s cubic-bezier(.16,.85,.26,1.13)}
+.star-clock[data-ready=true] small{font-size:calc(var(--dial)*.075);letter-spacing:.09em}
+@keyframes count-seat{from{opacity:.5;transform:translateY(5px) scale(1.24)}}
+@keyframes clock-strike{0%{opacity:.85;transform:scale(.98)}100%{opacity:0;transform:scale(1.23)}}
+.atlas-game,.atlas-practice,.atlas-name{position:relative;color:var(--atlas-paper);text-shadow:0 2px 3px #09271a,0 0 14px #08271a}
+.atlas-game .atlas-prompt{font-size:20px;line-height:1.4;margin:0 auto 8px;gap:6px}
+.atlas-game .atlas-prompt span{white-space:nowrap;font-weight:650}
+.atlas-prompt strong{
+ display:inline-block;position:relative;min-width:.8em;color:#ffdc7d;
+ font:400 1.7em/1 var(--atlas-display);text-shadow:0 2px 3px #001e25,0 0 12px #052621;
+}
+.atlas-prompt .letter-flight{position:absolute;inset:0;opacity:0;pointer-events:none}
+.atlas-prompt[data-linked=true] b i:last-child{color:#ffdc7d}
+.atlas-prompt b{text-transform:uppercase;letter-spacing:.05em;font-weight:700}
+.sky-entry{
+ --size:clamp(42px,7.2dvh,64px);--button:48px;
+ display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:8px 12px;margin:0 auto;
+}
+.sky-tap{position:relative;display:grid;place-content:center;max-width:calc(100% - var(--button) - 18px);min-width:114px;min-height:calc(var(--size)*1.16 + 6px)}
+body .atlas-daily .sky-tap input{
+ position:absolute;inset:0;z-index:2;width:100%;height:100%;min-width:0;
+ padding:0;margin:0;border:none;outline:none;border-radius:6px;background:none;color:transparent;
+ caret-color:transparent;-webkit-text-fill-color:transparent;font-size:20px;text-align:center;opacity:0;cursor:text;
+}
+.sky-tap:has(input:focus-visible) :is(.sky-cursor[data-active=true],.sky-slot[data-caret=true] .game-tile){outline:2px solid #ffe79b;outline-offset:3px}
+.sky-tiles{
+ --side:min(var(--size), calc((min(540px,100vw - 20px) - var(--button) - 18px) / var(--chars) * .88));
+ position:relative;display:flex;align-items:center;justify-content:center;gap:calc(var(--side)*.105);
+ font-size:var(--side);pointer-events:none;user-select:none;text-shadow:none
+}
+.sky-slot{position:relative;line-height:1;display:flex}
+.atlas-daily .sky-tiles .game-tile,.sky-cursor{
+ display:inline-grid;place-items:center;width:var(--side);height:calc(var(--side)*1.12);
+ border-radius:calc(var(--side)*.12);font:400 calc(var(--side)*.67)/1 Georgia,serif;
+ color:#302716;box-shadow:0 3px 0 #b6965f,0 6px 10px #03140d55;background:#fff6dd;
+ border:1px solid #8e7548;transition:background-color .15s ease;
+}
+.atlas-daily .sky-tiles .game-tile small{color:inherit;font-size:calc(var(--side)*.16);right:10%;bottom:8%}
+.atlas-daily .sky-tiles .sky-slot[data-selected=true] .game-tile{background:#8cd9cd}
+.atlas-daily .sky-tiles .sky-slot[data-error=true] .game-tile{background:#ffc3ac}
+.sky-tiles .sky-slot{animation:type-mote 96ms cubic-bezier(.22,.7,.15,1.3) both}
+.sky-tiles .sky-cursor{
+ position:relative;box-shadow:none;background:#072b2894;border:2px dashed #fff5d4ba;
+ animation:sky-edit .12s ease-out;
+}
+.sky-cursor:after,.sky-slot[data-caret=true]:before{
+ content:"";height:54%;width:2px;background:var(--atlas-paper);border-radius:1px;opacity:.6
+}
+.sky-slot[data-caret=true]:before{position:absolute;left:-.07em;top:23%}
+.sky-tap:focus-within .sky-cursor[data-active=true]:after{animation:sky-caret .84s ease-in-out infinite alternate}
+.sky-cursor[data-active=false]:after{display:none}
+.sky-tiles>span:not([class]){font-size:14px;line-height:1;width:12px;align-self:center}
+.atlas-daily .sky-send{
+ display:grid;place-items:center;min-width:var(--button);height:var(--button);padding:0;
+ background:#ffe098;border:1px solid #ffefbe;border-radius:50%;box-shadow:0 2px 0 #946922,0 3px 12px #051e235e;
+ color:var(--atlas-ink)
+}
+.atlas-daily .sky-send:disabled{opacity:1;color:var(--atlas-paper);border-color:#fff4c59e;background:#0c352fec;box-shadow:none}
+.atlas-daily .sky-send:enabled:hover{transform:translateY(-2px)}
+.atlas-daily .sky-send:enabled:active{transform:translateY(1px)}
+.sky-instruction{flex:1 0 100%;font-size:16px;font-weight:630;padding-top:6px;min-height:32px}
+.atlas-game[data-invalid=true] .sky-instruction,.sky-entry:has(input[aria-invalid=true]) .sky-instruction{animation:gentle-miss .21s ease-out;color:#ffdd95;font-weight:750}
+.tap-hint{display:none}
+.sky-exit{position:absolute;bottom:-10px;right:0}
+.sky-exit summary,.atlas-practice .daily-practice-text{cursor:pointer;list-style:none;font:600 15px/1.2 var(--atlas-body);text-decoration:underline;text-underline-offset:4px;background:none;color:inherit;text-shadow:inherit;padding:12px}
+.sky-exit .secondary{position:absolute;right:0;bottom:100%;width:max-content;color:var(--ink);box-shadow:var(--atlas-depth)}
+.atlas-name{width:min(430px,100%);margin:0 auto}
+.atlas-name label{font-size:18px;font-weight:650}
+.atlas-name .atlas-entry{display:flex;gap:12px;align-items:center;margin-top:10px}
+body .atlas-daily .atlas-name input{
+ display:block;flex:1;min-width:0;height:48px;padding:4px 6px;background:transparent;color:inherit;border:0;
+ border-radius:0;border-bottom:2px solid var(--atlas-paper);text-shadow:inherit;font:600 20px var(--atlas-body)
+}
+body .atlas-daily .atlas-name input::placeholder{color:var(--atlas-paper);opacity:.9}
+.atlas-daily :is(.atlas-name,.atlas-practice) button.primary{
+ width:auto;background:var(--atlas-paper);padding:12px 22px;border-radius:8px;color:var(--atlas-ink);
+ border:1px solid #b59763;box-shadow:0 2px 0 #b59763;font:700 16px var(--atlas-body)
+}
+.atlas-practice .daily-practice-win{max-width:420px;margin:auto}
+body .atlas-practice :is(.daily-practice-prompt,.daily-practice-win) h2{
+ display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:5px 14px;
+ color:var(--atlas-paper);font:400 clamp(21px,6.5vw,30px)/1.12 var(--atlas-display);margin:0 auto 10px
+}
+.atlas-practice h2 .warm-earned{
+ display:inline-block;white-space:nowrap;color:#9cffe5;font:italic 1000 1.08em/1 var(--atlas-body);
+ -webkit-text-stroke:.1em #042135;paint-order:stroke fill;text-shadow:0 .08em #041d31,0 .12em .24em #021328;
+ transform-origin:left center;animation:warm-reward .52s cubic-bezier(.24,.73,.25,1.22) backwards
+}
+.atlas-practice h2 .warm-earned[data-seconds="2"]{color:#ffdc64}
+@keyframes warm-reward{0%{transform:scale(.45) rotate(-8deg)}40%{transform:scale(1.16) rotate(4deg)}}
+.atlas-practice .daily-practice-win p{font:550 17px/1.4 var(--atlas-body);color:inherit;margin:0 auto}
+.atlas-daily .atlas-practice .daily-practice-text{display:inline-flex;align-items:center;min-height:44px;margin:4px 6px 0;padding:6px}
+/* Bonus time survives subsequent short words. Keep it off the digits. */
+.clock-reward{position:absolute;inset:0;pointer-events:none;--spark:#9cffe5}
+.clock-reward[data-seconds="2"]{--spark:#ffdc64}
+.clock-grant{
+ display:block;position:absolute;left:82%;bottom:80%;z-index:2;
+ font:1000 clamp(32px,calc(var(--dial)*.45),70px)/1 var(--atlas-body);font-style:italic;
+ letter-spacing:-.059em;white-space:nowrap;color:var(--spark);paint-order:stroke fill;
+ -webkit-text-stroke:.11em #042135;text-shadow:0 .08em 0 #041d31,0 .12em .24em #021328;
+ transform-origin:25% 90%;animation:gain-impact 1.64s both;
+}
+.clock-grant small{font-size:.73em;letter-spacing:0}
+.clock-grant:after{content:"✦";position:absolute;right:-.6em;top:-.46em;font-size:.47em;color:#fff5ad;animation:gain-star .84s ease-out both}
+.clock-gain{display:block;position:absolute;inset:2px;border:3px solid var(--spark);border-radius:50%;animation:gain-ring .8s ease-out both}
+@keyframes gain-impact{
+ 0%{transform:translate(-8px,10px) scale(.56);opacity:.95}
+ 11%{transform:translate(2px,-5px) scale(1.24) rotate(-8deg)}
+ 23%{transform:scale(1) rotate(-4deg)}
+ 72%{opacity:1;transform:translateY(-.12em) rotate(-4deg)}
+ 100%{opacity:0;transform:translateY(-.65em) scale(.93)}
+}
+@keyframes gain-star{0%{transform:rotate(-80deg) scale(.1)}45%{transform:rotate(10deg) scale(1.3)}100%{transform:rotate(42deg) scale(0)}}
+@keyframes gain-ring{0%{opacity:.95;box-shadow:0 0 18px var(--spark)}100%{transform:scale(1.35);opacity:0}}
+html:is([data-motion=reduced],[data-effects=low]) .clock-reward *{animation:none!important}
+html:is([data-motion=reduced],[data-effects=low]) .clock-gain{display:none}
+@keyframes sky-edit{from{transform:scaleX(.89);opacity:.75}}
+@keyframes sky-caret{from{opacity:1}to{opacity:.28}}
+@keyframes type-mote{from{transform:scale(.9) translateY(2px)}}
+@media(pointer:coarse){.key-hint{display:none}.tap-hint{display:inline}}
+@media(max-width:600px){
+ .star-stats{--dial:clamp(86px,12dvh,110px);gap:6px}
+ .star-stats .star-score b{font-size:clamp(22px,6.7vw,30px)}
+ .star-stats .atlas-lives svg{width:25px;height:25px}
+ .star-stats :is(.star-fortune,.star-score){font-size:14px}
+ .sky-entry{--size:52px;--button:44px}
+ .sky-instruction{font-size:14px}
+ .sky-exit{position:relative;bottom:auto;width:max-content;margin:0 auto}
+ .sky-exit summary{padding:10px 14px}
+ .sky-exit .secondary{right:50%;translate:50% 0}
+ .atlas-game .atlas-prompt{font-size:18px}
+ .atlas-daily .atlas-plate .primary,.atlas-daily .atlas-name button.primary{padding-inline:12px}
+}
+@media(max-height:625px){
+ .star-stats{--dial:80px}
+ .sky-entry{--size:42px;gap:2px 10px}
+ .atlas-game .atlas-prompt{margin:0 auto 4px}
+ .atlas-daily .atlas-practice .daily-practice-text{margin-top:0}
+ body .atlas-practice :is(.daily-practice-prompt,.daily-practice-win) h2{font-size:24px;margin-bottom:6px}
+ .sky-exit summary{padding:6px 10px}
+}
+.atlas-daily[data-typing=true] .star-stats{--dial:72px}
+.atlas-daily[data-typing=true] .sky-entry{--size:42px;gap:0 12px}
+.atlas-daily[data-typing=true] .sky-exit summary{padding:6px 12px}
+.atlas-daily[data-typing=true] .sky-instruction{min-height:24px}
+.atlas-daily[data-typing=true] .atlas-game .atlas-prompt{margin:0 auto 4px;font-size:16px}
+.atlas-daily[data-typing=true] .atlas-poster{padding-block:4px}
+@media(max-width:359px){
+ .star-stats .star-score b{font-size:21px}
+ .star-stats :is(.star-score,.star-fortune){font-size:13px}
+ .star-stats .atlas-lives{gap:3px}
+ .atlas-game .atlas-prompt{font-size:16px}
+}
+@media(max-height:475px){
+ .atlas-daily .atlas-game .atlas-prompt{margin-bottom:2px}
+ .atlas-daily .sky-instruction{padding-top:2px}
+}
+
+@media(forced-colors:active){
+ .sky-tiles{display:none}
+ body .atlas-daily .sky-tap input{position:static;opacity:1;caret-color:auto;color:CanvasText;-webkit-text-fill-color:currentColor;border:1px solid CanvasText}
+}
+
+/* Result hierarchy. The score and replay form one group above sharing. */
+.atlas-daily .atlas-results{padding:clamp(18px,3vw,32px);animation:result-paper .44s cubic-bezier(.17,.73,.22,1) backwards}
+.atlas-daily .atlas-results .result-card{border:0;box-shadow:none;padding:0;margin:0;background:none}
+.atlas-daily .atlas-results .result-card-title{display:flex;justify-content:center;align-items:center;gap:12px;font-size:14px;font-weight:600}
+.atlas-results .result-card-title:before,.atlas-results .result-card-title:after{
+ content:"";width:clamp(16px,5vw,68px);height:1px;background:linear-gradient(to right,transparent,#b38a36)
+}
+.atlas-results .result-card-title:after{transform:rotate(180deg)}
+.atlas-daily .atlas-results .result-card h3{font-size:clamp(33px,4vw,48px);line-height:1.12;margin:10px auto}
+.atlas-daily .atlas-results .daily-result-stats{
+ position:relative;margin:16px 0 10px;padding:14px 0;align-items:center;gap:8px
+}
+.daily-result-stats:after{content:"";position:absolute;left:50%;height:55%;width:1px;background:var(--line)}
+.atlas-daily .atlas-results .daily-result-stats b{font:400 clamp(30px,4vw,40px)/1.15 var(--atlas-display);font-variant-numeric:tabular-nums;animation:link-step .48s ease-out}
+.atlas-daily .atlas-results .daily-result-stats span{font-size:15px;font-weight:600;margin:0 0 2px}
+.atlas-daily .atlas-results .result-card small{font-size:14px}
+.daily-again{margin:18px auto 12px}
+.atlas-daily .daily-again button.replay-chain{
+ position:relative;isolation:isolate;overflow:hidden;width:min(100%,370px);margin:0;min-height:60px;
+ background:linear-gradient(104deg,#0d493a,#156048 62%,#0a4b40);
+ border:1px solid #073d30;outline:1px solid #f7cf70;outline-offset:-5px;
+ color:#fff9e6;font:750 21px/1.15 var(--atlas-body);gap:12px;
+ box-shadow:0 3px 0 #062e29,0 8px 16px #0e3a302c;
+ animation:replay-arrive .52s .08s cubic-bezier(.19,.76,.23,1.25) backwards;
+ transition:transform .18s ease,box-shadow .18s ease,filter .18s ease
+}
+.atlas-daily .daily-again button.replay-chain:before{
+ content:"";position:absolute;z-index:-1;inset:-70% 0;pointer-events:none;
+ background:linear-gradient(105deg,transparent 35%,#fffbc131 47%,#fffcd842 50%,transparent 62%);
+ transform:translateX(-100%);animation:replay-light 5s .4s ease-in-out infinite
+}
+.replay-chain svg{color:#ffd36e;animation:replay-turn 5s .34s cubic-bezier(.23,.7,.27,1) infinite}
+.atlas-daily .daily-again button.replay-chain:focus-visible{outline:3px solid var(--atlas-text);outline-offset:4px}
+.atlas-daily .daily-again button.replay-chain:hover:enabled{transform:translateY(-2px);box-shadow:0 5px 0 #062e29,0 12px 20px #0e3a303d;filter:brightness(1.1)}
+.atlas-daily .daily-again button.replay-chain:active:enabled{transform:translateY(2px);box-shadow:0 1px 0 #062e29}
+.atlas-daily .daily-again p,.atlas-daily .daily-reset{margin:10px auto 0;color:var(--atlas-text);font-weight:600;font-size:15px}
+.atlas-daily .daily-reset{margin:14px 0}
+.atlas-daily .atlas-results .result-share-actions{margin:18px auto 0}
+.atlas-daily .atlas-results .result-share-actions .secondary{
+ flex:0 1 auto;box-shadow:none;padding:10px 16px;min-height:44px;gap:7px;font-size:15px;color:var(--atlas-text)
+}
+.daily-share-more summary{margin:0 auto;cursor:pointer;display:flex;align-items:center;gap:6px;list-style:none;min-height:42px;width:max-content;color:var(--atlas-muted);font:650 14px var(--atlas-body)}
+.daily-share-more summary::-webkit-details-marker{display:none}
+.daily-share-more summary svg{transition:transform .22s ease}
+.daily-share-more[open] summary svg{transform:rotate(180deg)}
+.daily-share-more[open] .result-socials{animation:atlas-leaf-in .23s ease-out backwards;margin:0 0 18px}
+.atlas-daily .atlas-results .result-card dl{margin:0;padding-top:12px}
+.atlas-daily .atlas-results .result-card dl dd{margin:3px auto 0}
+.atlas-daily .atlas-results .result-card p:not(.daily-reset){margin:10px auto}
+.atlas-daily .atlas-results .result-card .word-learning-hint{font-size:14px}
+.atlas-daily .atlas-results .result-card .secondary:hover{background:var(--surface-soft)}
+.atlas-daily .atlas-results .atlas-retry{border-top:1px solid var(--line);margin:12px auto 4px;padding-top:14px}
+.atlas-daily .atlas-results .atlas-retry .atlas-language{color:var(--atlas-text);text-shadow:none}
+.atlas-daily .atlas-results .atlas-retry .atlas-language svg{filter:none}
+@keyframes result-paper{from{transform:translateY(18px);opacity:.68}}
+@keyframes replay-arrive{0%{opacity:.6;transform:scale(.91) translateY(6px)}}
+@keyframes replay-turn{0%,4%{transform:rotate(0)}23%,100%{transform:rotate(-360deg)}}
+@keyframes replay-light{0%{transform:translateX(-100%)}30%,100%{transform:translateX(100%)}}
+html[data-effects=low] .replay-chain:is(button),html[data-effects=low] .replay-chain :is(svg),html[data-effects=low] .replay-chain:before{animation:none!important}
+html[data-motion=reduced] .atlas-daily .replay-chain:before{animation:none!important}
+@media(prefers-reduced-motion:reduce){
+ html:not([data-motion=full]) .atlas-daily .replay-chain:before{animation:none!important}
+}
+@media(max-width:420px){
+ .atlas-daily .atlas-results{margin-block:12px;padding:20px 14px}
+ .atlas-daily .atlas-results .daily-result-stats{margin-top:12px;padding-block:10px}
+ .atlas-daily .atlas-results .result-share-actions .secondary{padding:8px 10px;font-size:14px}
+ .atlas-daily .atlas-results .result-card-title{font-size:13px;gap:5px}
+ .atlas-daily .atlas-results .daily-again button.replay-chain{min-height:55px;font-size:19px}
+}
+@media(max-width:819px) and (min-height:541px),(max-width:659px){
+ .clock-grant{left:100%;bottom:74%;font-size:clamp(30px,calc(var(--dial)*.41),45px)}
+}
+.atlas-daily:is([data-stage=playing],[data-stage=result]) .ascent-point[data-lit=false] .ascent-jewel{
+ opacity:.86;transform:scale(.69)
+}
+.atlas-daily:is([data-stage=playing],[data-stage=result]) .ascent-point[data-lit=false] .ascent-jewel :is(path:first-child,circle){
+ fill:#123d49;stroke:#fff7d5;stroke-width:1.5
+}
+
+/* The reset time occupies the subtitle line so the figure keeps its height. */
+.atlas-heading .daily-availability{
+ display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:4px 18px
+}
+.atlas-heading .daily-availability span{
+ display:inline-flex;align-items:center;gap:7px;font-size:.92em;white-space:nowrap
+}
+.daily-availability b{font-variant-numeric:tabular-nums;letter-spacing:.035em}
+.daily-availability svg{color:#ffdd8a}
+.atlas-daily .atlas-dock .atlas-actions button.atlas-start[aria-disabled=true]{
+ color:#f4f6f5;background:#455052eb;border-color:#dde2df;cursor:not-allowed;opacity:1;
+ box-shadow:inset 0 0 0 4px #475254,inset 0 0 0 5px #a7b1b0,0 3px 0 #222d30,0 6px 18px #082e3736;
+ transform:none;filter:none;animation:none
+}
+.atlas-start[aria-disabled=true] svg{color:#dae3e1}
+.atlas-start[aria-disabled=true] span{font-size:.92em}
+.atlas-daily .atlas-dock .atlas-actions .atlas-start[aria-disabled=true]{padding-inline:14px;gap:8px}
+.atlas-options .view-daily-result{text-decoration:underline;text-underline-offset:4px}
+@media(max-width:480px){
+ .atlas-heading .daily-availability{flex-direction:column}
+ .atlas-options:has(.view-daily-result){gap:12px;flex-wrap:wrap;row-gap:0}
+ .atlas-options:has(.view-daily-result)>button,.atlas-options:has(.view-daily-result) .atlas-language{font-size:14px}
+ .atlas-options:has(.view-daily-result):before{display:none}
+}
+@media(max-width:360px){
+ .atlas-options:has(.view-daily-result) svg:first-child{display:none}
+ .atlas-options:has(.view-daily-result) .atlas-language select{padding-left:0}
+}

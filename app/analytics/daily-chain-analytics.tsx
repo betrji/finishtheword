@@ -23,7 +23,7 @@ export default function DailyChainAnalytics({data}:{data:DailyChainReport}) {
       <h3>By challenge day</h3>
       <div className="analytics-table"><table><thead><tr><th>Date</th><th>Players</th><th>Starts</th><th>Retries</th><th>Ended</th><th>Solved</th></tr></thead>
         <tbody>{recent.filter(row=>row.starts).map(row=><tr key={row.date}><th scope="row">{row.date}</th><td>{row.players}</td><td>{row.starts}</td><td>{row.retries}</td><td>{row.ended}</td><td>{row.solved}</td></tr>)}</tbody></table></div>
-      <p className="fine">Earlier runs weren’t tracked here. Runs abandoned before a result was saved count only as starts.</p>
+      <p className="fine">Reaching 12 secures a solve. Final scores include extra words. Runs abandoned before a result or a solve count only as starts.</p>
     </>}
   </section>;
 }

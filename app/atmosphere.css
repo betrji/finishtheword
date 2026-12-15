@@ -1,0 +1,40 @@
+/* A little overscan lets the painted horizon shift under the pointer without
+   nudging the word field, HUD, or any other interactive surface. */
+.atlas-landscape {
+  scale: 1.014;
+}
+
+.atlas-atmosphere {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  opacity: .88;
+  transition: background-color 1.8s ease-in-out;
+}
+
+body:has(.atlas-daily[data-stage=playing][data-cosmic=false]) .atlas-atmosphere {
+  background-color: rgb(7 45 65 / 8%);
+}
+
+body:has(.atlas-daily[data-stage=result][data-won=true][data-cosmic=false]) .atlas-atmosphere {
+  background-color: rgb(255 190 79 / 9%);
+}
+
+body:has(.atlas-daily[data-stage=result][data-won=false]) .atlas-atmosphere {
+  background-color: rgb(255 211 119 / 6%);
+}
+
+html:is([data-motion=reduced],[data-effects=low]) .atlas-atmosphere {
+  display: none;
+}
+
+html:is([data-motion=reduced],[data-effects=low]) .atlas-landscape {
+  scale: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html:not([data-motion=full]) .atlas-atmosphere {display: none}
+  html:not([data-motion=full]) .atlas-landscape {scale: none}
+}

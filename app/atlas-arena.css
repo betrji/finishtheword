@@ -1,0 +1,977 @@
+/* The Atlas player medallion follows its owner into rooms, matches and profiles. */
+.character-token .piece-edge { fill: var(--piece-ink) }
+.character-token .piece-paper { fill: var(--atlas-paper); stroke: var(--piece-ink); stroke-width: 2 }
+.character-token .piece-rule { stroke: var(--piece-ink); opacity: .65; stroke-width: 1.2 }
+.character-token .piece-color-tab { stroke: var(--piece-ink); stroke-width: 1.4 }
+.character-token .piece-muzzle { fill: var(--atlas-paper) }
+
+/* The same paper, rules and ink across the multiplayer screens. */
+:is(#multiplayer, .arena-layout, .arena-idle, .open-rooms, .lobby-disclosure) {
+  --arena-soap: color-mix(in srgb, var(--atlas-green) 7%, var(--atlas-surface));
+  --arena-edge: 1px solid var(--atlas-line);
+  --arena-pressed: color-mix(in srgb, var(--atlas-green) 18%, var(--atlas-surface));
+  --arena-felt: var(--atlas-green);
+  --arena-felt-deep: var(--atlas-ink);
+  --arena-on-felt: var(--atlas-paper);
+  --arena-gold: var(--atlas-gold);
+  --arena-blue: #daede0;
+  --arena-pink: #ff9985;
+  min-width: 0;
+  color: var(--atlas-text);
+  font-family: var(--atlas-body);
+}
+.shell :is(#multiplayer, .open-rooms, .lobby-disclosure) :is(h2,h3),
+.shell .arena-layout :is(h2,h3) {
+  font-family: var(--atlas-display);
+  color: var(--atlas-text);
+  letter-spacing: -.025em;
+  text-transform: none;
+}
+:is(#multiplayer, .arena-layout, .arena-idle, .open-rooms) :is(.primary, .secondary, .party-counts button, .room-privacy button, .difficulty-cards button, .quick-alternatives button) {
+  min-height: 44px;
+  border-radius: 8px;
+  transition: background-color .16s ease, box-shadow .16s ease, transform .16s ease;
+}
+:is(#multiplayer, .arena-layout, .arena-idle, .open-rooms) :is(.primary, .secondary, .quick-alternatives button):enabled:active {
+  transform: translateY(2px);
+  box-shadow: none;
+}
+:is(#multiplayer, .arena-idle, .open-rooms, .lobby-disclosure) :is(button, summary, input, select):focus-visible,
+.arena-layout :is(button, summary, input, select):focus-visible {
+  outline: 3px solid var(--atlas-ink);
+  outline-offset: 3px;
+  box-shadow: 0 0 0 3px var(--atlas-gold);
+}
+
+/* Lobby desk. Keep the name, number of seats and match options in a single reading order. */
+.shell #multiplayer,
+.shell.arena-first main > :is(.lobby-disclosure, .open-rooms) {
+  width: min(818px, 100% - 32px);
+  max-width: none;
+  margin: 20px auto;
+  border: 1px solid var(--atlas-ink);
+  border-radius: 14px;
+  background: var(--atlas-surface);
+  box-shadow: 0 4px 0 #102e3530;
+  padding: clamp(18px, 3vw, 36px);
+}
+.shell #multiplayer {
+  scroll-margin-top: 24px;
+  margin-top: clamp(32px, 6vh, 74px);
+}
+#multiplayer .multiplayer-heading {
+  justify-content: space-between;
+  border-bottom: var(--arena-edge);
+  padding-bottom: 16px;
+  margin-bottom: 20px;
+}
+#multiplayer .multiplayer-heading h2 {
+  font-size: clamp(30px, 4.2vw, 44px);
+  letter-spacing: -.035em;
+  text-wrap: balance;
+  margin: 6px 0 0;
+}
+#multiplayer .multiplayer-avatar {
+  max-width: 26%;
+  min-width: 64px;
+  gap: 0;
+  font-size: 13px;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+  color: var(--atlas-text);
+}
+#multiplayer .multiplayer-avatar .character-token { width: 64px; height: 72px; transition: transform .2s ease }
+#multiplayer .multiplayer-avatar:hover .character-token { transform: rotate(6deg) }
+#multiplayer .start-form { gap: 18px; width: 100%; min-width: 0 }
+#multiplayer .quick-setup { animation: atlas-arrive .26s ease-out }
+#multiplayer .name-field,
+#multiplayer .multiplayer-play-panel,
+#multiplayer .private-room-setup > section {
+  /* daily-first.css hard-codes !important borders on each of these parts. */
+  border: 0 !important;
+  padding: 0 !important;
+  border-radius: 0 !important;
+  background: none !important;
+  min-width: 0;
+  box-shadow: none;
+  color: var(--atlas-text);
+}
+#multiplayer .name-field input,
+#multiplayer .room-code-entry input,
+#multiplayer .invite-panel input,
+#multiplayer .room-size select {
+  border-radius: 7px !important;
+  border: 1px solid color-mix(in srgb, var(--atlas-text) 50%, var(--atlas-surface)) !important;
+  background: var(--arena-soap) !important;
+  color: var(--atlas-text);
+  box-shadow: none;
+  font-size: 16px;
+  min-height: 46px;
+}
+#multiplayer input::placeholder { color: var(--atlas-muted); opacity: 1 }
+#multiplayer .name-field input[aria-invalid=true] { border-color: #c3412e !important }
+#multiplayer .name-field label,
+#multiplayer .invite-panel label,
+#multiplayer .multiplayer-play-panel h3,
+#multiplayer .room-privacy legend {
+  font: 700 14px/1.4 var(--atlas-body);
+  letter-spacing: 0;
+  margin: 0;
+  color: var(--atlas-text);
+}
+#multiplayer .party-counts { margin: 9px 0 18px }
+#multiplayer .party-counts button,
+#multiplayer .difficulty-cards button,
+:is(#multiplayer, .arena-layout) .room-privacy button {
+  border: var(--arena-edge);
+  color: var(--atlas-text);
+  background: var(--atlas-surface);
+  font-weight: 600;
+  box-shadow: none;
+}
+:is(#multiplayer, .arena-layout) :is(.party-counts, .difficulty-cards, .room-privacy) button:hover:enabled { background: var(--arena-soap) }
+:is(#multiplayer, .arena-layout) :is(.party-counts, .difficulty-cards, .room-privacy) button[aria-pressed=true] {
+  background: var(--atlas-gold);
+  border: 1px solid var(--atlas-ink);
+  color: var(--atlas-ink);
+  box-shadow: inset 0 -2px #102e3520;
+}
+#multiplayer .party-match-buttons button {
+  min-height: 96px;
+  font: 650 clamp(24px, 3.2vw, 30px)/1.05 var(--atlas-display);
+  letter-spacing: -.025em;
+  text-align: center;
+  padding: 14px 8px;
+  gap: 7px;
+}
+#multiplayer .party-match-buttons small {
+  font: 500 14px/1.25 var(--atlas-body);
+  color: inherit;
+  letter-spacing: 0;
+}
+#multiplayer .party-match-buttons .primary {
+  border: 1px solid var(--atlas-ink);
+  background: var(--atlas-green) url('/arena-orbits.svg') center / cover;
+  color: var(--atlas-paper);
+  box-shadow: 0 3px var(--atlas-ink);
+  background-blend-mode: soft-light;
+}
+#multiplayer .party-match-buttons .secondary {
+  color: var(--atlas-ink);
+  border: 1px solid var(--atlas-ink);
+  background: #cce8de;
+  box-shadow: 0 3px var(--atlas-ink);
+}
+#multiplayer .party-match-buttons button:hover:enabled { filter: brightness(1.05); transform: translateY(-1px) }
+#multiplayer .party-match-buttons button:active:enabled { transform: translateY(3px); box-shadow: none }
+#multiplayer .quick-alternatives { margin: 20px 0 0; gap: 12px }
+#multiplayer .quick-alternatives button {
+  border: var(--arena-edge);
+  background: transparent;
+  color: var(--atlas-text);
+  padding: 10px 16px;
+  justify-content: flex-start;
+  text-align: left;
+}
+#multiplayer .quick-alternatives button > svg { display: block; margin-left: auto; flex-shrink: 0 }
+#multiplayer .quick-alternatives button:hover:enabled,
+#multiplayer .welcome-tutorial:hover { background: var(--arena-soap) }
+#multiplayer .quick-alternatives small { display: block; font-size: 13px; color: var(--atlas-muted); margin-top: 3px }
+#multiplayer .quick-alternatives b { color: var(--atlas-text); font-size: 15px }
+#multiplayer .menu-art-front, #multiplayer .welcome-tutorial > svg { color: var(--atlas-text) }
+#multiplayer .menu-setup-heading { margin-bottom: 22px }
+#multiplayer .menu-setup-heading h2, #multiplayer .invite-panel h2 { display: block; margin: 12px 0 6px; font-size: 30px }
+#multiplayer .menu-setup-heading p, #multiplayer .practice-level-note, #multiplayer .setup-footer,
+#multiplayer .welcome-tutorial small { color: var(--atlas-muted); font-size: 14px }
+#multiplayer .setup-footer { display: flex; justify-content: space-between; align-items: center; gap: 6px }
+#multiplayer .setup-footer button, #multiplayer .menu-setup-back { color: var(--atlas-text); text-decoration: underline; text-underline-offset: 4px }
+#multiplayer .welcome-tutorial {
+  margin-top: 16px;
+  border: 0;
+  border-top: var(--arena-edge);
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  padding: 18px 0 8px;
+  color: var(--atlas-text);
+}
+#multiplayer > .text-button { margin-top: 8px }
+#multiplayer .invite-panel { background: none; border: 0; padding: 0; color: var(--atlas-text) }
+#multiplayer .invite-panel b { color: var(--atlas-text); letter-spacing: .09em }
+#multiplayer .invite-panel form { display: grid; gap: 10px; padding-block: 12px }
+#multiplayer .invite-panel input { padding: 10px 14px; width: 100% }
+#multiplayer .room-privacy > div { margin-top: 8px }
+#multiplayer .private-room-setup {
+  border-top: var(--arena-edge);
+  padding-top: 22px;
+  margin-top: 22px;
+  gap: 30px;
+}
+#multiplayer .private-room-setup h3 { font-size: 23px; margin-bottom: 0 }
+#multiplayer .room-setup-row { flex-wrap: wrap; gap: 12px }
+#multiplayer .room-size select { margin-left: 8px; padding: 5px }
+#multiplayer .room-code-entry { display: flex; gap: 10px; flex-wrap: wrap }
+#multiplayer .room-code-entry input { flex: 1 0 96px; min-width: 0; max-width: 100%; font-weight: 700; letter-spacing: .18em }
+#multiplayer .room-code-entry .secondary { flex: 1 0 auto; min-width: auto }
+#multiplayer .private-room-setup p, .arena-layout .room-privacy p { font-size: 14px; line-height: 1.5; color: var(--atlas-muted) }
+.shell.arena-first main > .lobby-disclosure { padding-block: 10px; margin-bottom: 0 }
+.shell.arena-first .lobby-disclosure summary { min-height: 44px; padding: 8px 0; color: var(--atlas-text) }
+.shell.arena-first .lobby-disclosure summary span { color: var(--atlas-muted) }
+.shell .open-rooms > header { background: none; border-bottom: var(--arena-edge); padding-bottom: 16px }
+.shell .open-room-row { border: var(--arena-edge); border-radius: 8px; background: var(--arena-soap) }
+.shell .open-rooms-empty { border: 0; justify-content: flex-start; padding: 14px 0; min-height: 84px }
+.shell .open-rooms-empty > svg { flex-shrink: 0 }
+.shell .open-rooms .room-refresh { width: 44px; height: 44px }
+/* "Play with friends" opens an identical set of room controls on its own page. */
+#multiplayer .setup-online .private-room-setup { display: none }
+
+/* The brass dial on the playing field is a low-contrast, noninteractive print. */
+.shell .arena-idle,
+.shell .arena-layout .arena.panel .board:not(.board-results) {
+  background: #124f43 url('/arena-orbits.svg') center top / 100% auto no-repeat;
+  background-blend-mode: soft-light;
+  color: var(--atlas-paper);
+  border-radius: 0;
+}
+.shell .arena-idle {
+  margin: clamp(16px, 4vw, 50px) auto;
+  width: min(1060px, 100%);
+  min-height: min(680px, 78svh);
+  background-position: center;
+  border-radius: 16px;
+  border: 1px solid var(--atlas-ink);
+}
+.shell .arena-idle h1 { font: 600 clamp(36px, 5.8vw, 70px)/1.04 var(--atlas-display); color: var(--atlas-paper) }
+.shell .arena-idle .arena-heading-period { color: var(--atlas-gold) }
+.shell .arena-idle-heading > span { font: 700 12px var(--atlas-body); text-transform: uppercase; letter-spacing: .15em; color: var(--atlas-gold) }
+.shell .arena-idle-table { border-color: #fffcdf40 }
+.shell .arena-idle .idle-open-seat > svg { border-radius: 50% }
+.shell .arena-idle-actions .primary {
+  background: var(--atlas-gold);
+  color: var(--atlas-ink);
+  border-color: var(--atlas-ink);
+  box-shadow: 0 3px var(--atlas-ink);
+}
+.shell .arena-idle-actions .secondary { background: transparent; color: var(--atlas-paper); border-color: #fff8e683 }
+.shell .arena-idle-actions .secondary:hover { background: #fff8e619 }
+.shell .arena-layout { width: 100%; animation: atlas-arrive .26s ease-out }
+.arena-layout :is(.arena-main,.arena-side,.match-sidebar,.panel,.arena-bottom,.panel-top) { min-width: 0 }
+.shell .arena-layout :is(.arena.panel, .trail.panel, .alphabet-panel.panel, .community-board) {
+  border: 1px solid var(--atlas-ink);
+  background: var(--atlas-surface);
+  color: var(--atlas-text);
+  border-radius: 12px;
+  box-shadow: 0 3px #102e3520;
+}
+.arena-layout .arena.panel .arena-toolbar {
+  background: var(--atlas-ink);
+  color: var(--atlas-paper);
+  border-bottom: none;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.arena-layout .arena.panel .arena-toolbar button {
+  font: 600 13px var(--atlas-body);
+  color: inherit;
+  border: 1px solid #fff8e64d;
+  border-radius: 6px;
+  background: transparent;
+  box-shadow: none;
+}
+.arena-layout .arena.panel .arena-toolbar button:hover { background: #fff8e61a }
+.arena-layout .arena.panel .arena-toolbar button:focus-visible,
+.arena-layout .board :is(.player-link, .letter-options button):focus-visible { outline-color: var(--atlas-paper); outline-offset: 2px; box-shadow: none }
+.arena-layout .arena .panel-top {
+  background: var(--atlas-surface);
+  color: var(--atlas-text);
+  border-bottom: var(--arena-edge);
+  letter-spacing: .025em;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.arena-layout .arena .panel-top .tag { background: var(--arena-soap); color: var(--atlas-text); border-radius: 5px }
+.arena-layout .arena .room-lobby { padding: clamp(14px, 2vw, 28px); background: var(--atlas-surface); color: var(--atlas-text) }
+.arena-layout .arena .room-lobby ~ .board:not(.board-playing,.board-results,.board-searching) { display: none }
+.arena-layout .arena .room-heading { gap: 12px; flex-wrap: wrap }
+.arena-layout .arena .room-heading small { overflow-wrap: anywhere; max-width: 100%; font-size: 13px }
+.arena-layout .arena .room-code {
+  flex-wrap: wrap;
+  font: 650 clamp(28px, 4.2vw, 44px) var(--atlas-display);
+  color: var(--atlas-text);
+  gap: 12px;
+  letter-spacing: .135em;
+}
+.arena-layout .arena .room-code .text-button { font: 600 14px var(--atlas-body); text-decoration: underline; text-underline-offset: 4px; min-height: 44px }
+.arena-layout .room-seats { grid-template-columns: repeat(auto-fit, minmax(min(108px,100%), 1fr)); gap: 12px; margin-block: 22px }
+.arena-layout .room-seats > div {
+  border: var(--arena-edge);
+  border-radius: 8px;
+  background: var(--arena-soap);
+  color: var(--atlas-text);
+  min-height: 144px;
+  gap: 5px;
+}
+.arena-layout .room-seats .seat-empty { background: none; border-style: dashed; color: var(--atlas-muted) }
+.arena-layout .room-seats small { letter-spacing: .03em; font-size: 12px; color: var(--atlas-muted) }
+.arena-layout .room-seats .player-link { font: 650 17px/1.2 var(--atlas-display); color: var(--atlas-text) }
+.arena-layout .seat-avatar { width: 60px; height: 68px }
+.arena-layout .seat-avatar .character-token { transform: none; width: 100%; height: 100% }
+.arena-layout .host-room-controls, .arena-layout .room-controls { border-color: var(--atlas-line) }
+.arena-layout .room-controls { flex-wrap: wrap; gap: 10px }
+.arena-layout .room-request-status { background: var(--arena-soap); color: var(--atlas-text); overflow-wrap: anywhere }
+.arena-layout .queue-action { gap: 12px; flex-wrap: wrap; color: var(--atlas-text) }
+.arena-layout .queue-options { border: var(--arena-edge); border-radius: 8px; background: var(--arena-soap) }
+.arena-layout .board-searching { height: auto; min-height: 318px; padding: 24px 10px }
+.arena-layout .board-searching .match-search b { font: 600 clamp(18px, 2.2vw, 25px)/1.1 var(--atlas-display); color: var(--atlas-paper); text-wrap: balance }
+.arena-layout .board-searching .center-stage > p { color: var(--arena-blue); line-height: 1.4; text-wrap: balance }
+.arena-layout .board-searching .search-dots i { background: var(--atlas-gold) }
+.arena-layout .board-searching .player-right .character-token { opacity: .67 }
+
+/* Turn signals. Color, icon, turn text and a tagged seat are deliberately redundant. */
+.shell .arena .turn-banner {
+  background: var(--atlas-gold);
+  color: var(--atlas-ink);
+  border-bottom: 1px solid var(--atlas-ink);
+  min-width: 0;
+}
+.shell .arena .turn-other { background: #cce8de }
+.shell .arena .turn-paused { background: var(--atlas-paper) }
+.arena-layout .turn-banner > span:first-child { border: 1px solid currentColor; background: transparent; color: inherit; flex-shrink: 0 }
+.arena-layout .turn-banner > div { min-width: 0; overflow-wrap: anywhere }
+.shell .arena .turn-banner b { font: 700 clamp(16px, 2vw, 21px)/1.1 var(--atlas-display); letter-spacing: .02em; color: inherit }
+.shell .arena .turn-banner small { color: inherit; opacity: 1 }
+.arena-layout .board:not(.board-results) > .player {
+  min-width: 0;
+  max-width: 100%;
+  background: none;
+  padding: 8px 5px;
+  border: 1px solid transparent;
+  color: var(--atlas-paper);
+  transition: background-color .18s ease, border-color .18s ease;
+}
+.arena-layout .board:not(.board-results) > .player-turn {
+  background: #102e35bd;
+  border: 1px solid var(--atlas-gold);
+  border-radius: 12px;
+  box-shadow: none;
+}
+.arena-layout .board .player > strong { max-width: 100%; margin-top: 6px }
+.arena-layout .board .player .player-link,
+.arena-layout .board .table-seat .player-link {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  font-family: var(--atlas-display);
+  line-height: 1.18;
+  font-weight: 650;
+  color: inherit;
+}
+.arena-layout .board .player .avatar-pad { background: none; max-width: 100% }
+.arena-layout .board .player .character-token { max-width: 100% }
+.arena-layout .board:not(.board-results) > .player :is(.player-label, .player-link:disabled) { color: var(--arena-blue) }
+.arena-layout .board:not(.board-results) > .player .hearts { color: var(--arena-pink) }
+.arena-layout .board .player .hearts .lost { color: inherit; opacity: .55; animation: atlas-life .35s ease-out }
+.arena-layout .board .player > .seat-turn,
+.arena-layout .board .seat-playing > .seat-turn {
+  background: var(--atlas-gold);
+  font: 800 10px/1.3 var(--atlas-body);
+  letter-spacing: .055em;
+  color: var(--atlas-ink);
+  border-radius: 4px;
+  padding: 4px;
+  text-align: center;
+  animation: atlas-arrive .19s ease-out;
+}
+.arena-layout .board .player > .seat-turn { top: -12px }
+.arena-layout .board .table-seat {
+  color: var(--atlas-text);
+  min-width: 0;
+  border: var(--arena-edge);
+  background: var(--atlas-surface);
+  border-radius: 9px;
+  box-shadow: none;
+}
+.arena-layout .board .table-seat.seat-playing { background: var(--atlas-paper); color: var(--atlas-ink); box-shadow: inset 0 0 0 2px var(--atlas-gold) }
+.arena-layout .board .seat-out { opacity: .68 }
+.arena-layout .board .table-seat .seat-turn { font-weight: 700; letter-spacing: .03em }
+.arena-layout .board .table-seat .table-hearts { color: #b93f31; font-size: 15px; letter-spacing: .12em }
+.arena-layout .board .center-stage { min-width: 0; max-width: 100%; overflow-wrap: anywhere }
+.arena-layout .arena .board:not(.board-results) .center-stage > .mini-label,
+.arena-layout .arena .board:not(.board-results) .center-stage .round-label { font-size: 12px; line-height: 1.35; letter-spacing: .06em; color: var(--arena-blue) }
+.arena-layout .board .prefix-badge { background: var(--atlas-paper); color: var(--atlas-ink); border-radius: 4px; letter-spacing: 0 }
+.arena-layout .board .letter-choice h2 { color: var(--atlas-paper); line-height: 1.1 }
+.arena-layout .board .letter-choice > :is(p, small) { color: var(--arena-blue); font-size: 13px; line-height: 1.3 }
+.arena-layout .letter-options button { min-width: 44px; min-height: 44px; transition: transform .16s ease }
+.arena-layout .letter-options button:enabled:active { transform: translateY(2px) }
+.arena-layout .letter-options button:enabled:hover .game-tile { background: var(--atlas-gold) }
+.arena-layout .board .clock-display { color: var(--atlas-gold); font: 700 16px var(--atlas-body) }
+.arena-layout .board .clock-bar { height: 5px; background: #fff8e644; border-radius: 2px }
+.arena-layout .board .clock-warning { color: var(--arena-pink) }
+.arena-layout .board .bomb-body {
+  background: var(--atlas-ink);
+  border: 2px solid var(--atlas-gold);
+  color: var(--atlas-paper);
+  box-shadow: inset 0 0 0 3px #102e35, inset 0 0 0 4px #fff8e636;
+  border-radius: 50%;
+}
+.arena-layout .board .bomb-body::before { background: var(--atlas-gold) }
+.arena-layout .board .bomb-body span { font-family: var(--atlas-body); font-weight: 700; font-size: 18px; letter-spacing: -.04em; color: inherit; line-height: 1 }
+.arena-layout .board .bomb-body small { font: 500 10px var(--atlas-body); color: inherit; margin-left: 0 }
+.arena-layout .board .bomb-danger .bomb-body { background: #923421; color: #fff; border-color: #ffc19c; animation: atlas-urgent .6s ease-in-out infinite alternate }
+.arena-layout .board .animated-fuse .fuse-rope { stroke: var(--atlas-gold) }
+.arena-layout .board .animated-fuse .fuse-flame { fill: #fff9d3 }
+.arena-layout .board .explosion-overlay .impact-caption { background: var(--atlas-ink); color: var(--atlas-paper); font-family: var(--atlas-display) }
+
+/* A single active plane. The native field and visual letters occupy the same
+   CSS grid area, so the focused control moves with the rack on touch keyboards. */
+html[data-theme] body .shell.arena-expanded:has(.board-playing) { background: transparent }
+.shell .arena-layout .arena.panel:has(.board-playing) { background: transparent; border: 0; box-shadow: none }
+.shell .arena-layout .arena.panel .board.board-playing {
+  background: #062f36a8;
+  border: 0;
+  color: var(--atlas-paper);
+  text-shadow: 0 1px 3px #08242980;
+}
+.shell .arena-layout .board-playing :is(.table-seat, .game-tile, .rank-badge, .seat-turn, button.primary, .word-feedback, .prefix-badge, .atlas-field) {
+  text-shadow: none;
+}
+.arena-layout .board-playing .bomb-timer .bomb-body {
+  border-radius: 50%;
+  color: var(--atlas-paper);
+  background: #102e358c;
+  width: 68px;
+  height: 68px;
+}
+.arena-layout .board-playing .bomb-timer.bomb-danger .bomb-body { background: #842c1fde }
+.arena-layout .board-playing .bomb-timer .bomb-body span { font: 650 22px/1 var(--atlas-body); font-variant-numeric: tabular-nums }
+.arena-layout .board-playing .bomb-timer .clock-bar { height: 4px; margin-top: 7px }
+.arena-layout .arena .board .tile-workspace {
+  --send-width: 110px;
+  --send-gap: 12px;
+  --rack-grid: minmax(0,1fr) var(--send-width);
+  display: grid;
+  grid-template-columns: var(--rack-grid);
+  column-gap: var(--send-gap);
+  width: min(100%, 800px);
+  margin-inline: auto;
+  padding: 8px 6px;
+  background: none;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  color: var(--atlas-paper);
+}
+.arena-layout .arena .board .tile-workspace:focus-within { border: 0; box-shadow: none }
+.arena-layout .tile-workspace > :is(.accepted-word,.tile-rack-label,.attempt-meter,.word-feedback) {
+  grid-column: 1/-1;
+  letter-spacing: 0;
+  color: var(--atlas-paper);
+  font-size: 13px;
+  gap: 6px;
+}
+.arena-layout .tile-workspace .accepted-word { grid-row: 1; flex-wrap: wrap; overflow-wrap: anywhere }
+.arena-layout .tile-workspace .tile-rack-label { grid-row: 2 }
+.arena-layout .tile-workspace .attempt-meter { grid-row: 3; margin: 6px 0 }
+.arena-layout .tile-workspace .word-feedback { grid-row: 5 }
+.arena-layout .tile-workspace .accepted-word span:last-child,
+.arena-layout .tile-workspace .rack-instruction,
+.arena-layout .tile-workspace .attempt-meter small {
+  color: #e2f5e9;
+  font-size: 13px;
+  line-height: 1.4;
+}
+/* The required prefix belongs to the center-stage prompt. Only typed
+   characters become physical tiles, including in the bot practice mode. */
+.shell .arena-layout .board .center-stage .arena-cue {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  place-items: center;
+  gap: 4px;
+  min-height: 0;
+  max-width: 100%;
+  text-align: center;
+  color: var(--atlas-paper);
+}
+.shell .arena-layout .board .arena-cue .mini-label {
+  min-height: 0;
+  letter-spacing: .1em;
+  color: var(--atlas-paper);
+  font: 700 12px/1.25 var(--atlas-body);
+  text-transform: uppercase;
+}
+.shell .arena-layout .board .arena-required {
+  display: block;
+  padding: 0 3px;
+  color: var(--atlas-gold);
+  text-shadow: 0 2px 4px #102e358f;
+  font: 400 clamp(48px, 6vw, 74px)/1 var(--atlas-display);
+  letter-spacing: .025em;
+  animation: atlas-prompt 210ms cubic-bezier(.21,.7,.35,1);
+}
+.shell .arena-layout .board .arena-required:not([data-length="1"]) { font-size: clamp(35px, 4vw, 54px) }
+.arena-layout .tile-workspace .rack-instruction {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  padding-inline: 7px;
+  text-align: center;
+  text-wrap: balance;
+  font: 500 clamp(15px, 1.35vw, 18px)/1.35 var(--atlas-body);
+}
+.arena-layout .tiles-you .rack-instruction::before {
+  content: "";
+  width: 2px;
+  height: 1.3em;
+  flex: none;
+  background: var(--atlas-gold);
+  opacity: .6;
+}
+.arena-layout .tile-workspace.tiles-you:has(input:focus) .rack-instruction::before { opacity: 1 }
+.arena-layout .tile-workspace.tiles-you .word-tile-rack {
+  background: linear-gradient(#fff8e66b,#fff8e66b) center bottom / 84% 1px no-repeat;
+}
+@media(max-width: 600px) {
+  .shell .arena-layout .board .arena-cue .mini-label { font-size: 10px; letter-spacing: .05em }
+  .shell .arena-layout .board .arena-required { font-size: 46px }
+  .shell .arena-layout .board .arena-required:not([data-length="1"]) { font-size: 28px }
+}
+html[data-compact-viewport=true] .shell .arena-layout .board-playing:has(input:focus) .arena-required { font-size: 30px }
+.arena-layout .attempt-meter i { border: 1px solid #fff8e694; border-radius: 50%; background: transparent; box-shadow: none }
+.arena-layout .attempt-meter i.available { background: var(--atlas-gold); border-color: var(--atlas-gold); box-shadow: none }
+.arena-layout .arena .board .tile-workspace > .mobile-keyboard { display: none }
+.arena-layout .tile-workspace .word-tile-rack {
+  grid-area: 4 / 1;
+  min-width: 0;
+  align-self: stretch;
+  padding: 13px 4px 16px;
+  position: relative;
+}
+.arena-layout .tile-workspace .word-tile-rack .word-tile {
+  background: var(--atlas-paper);
+  border: 1px solid var(--atlas-ink);
+  color: var(--atlas-ink);
+  box-shadow: 0 3px #ccae72, 0 6px 7px #072e3f4d;
+}
+.arena-layout .tile-workspace .word-tile-rack .word-tile:last-child { background: var(--atlas-gold) }
+.arena-layout .tile-workspace.tiles-rival .word-tile-rack .word-tile:last-child { background: #b9e1d2 }
+.arena-layout .tile-workspace .tile-edit-form {
+  grid-area: 4 / 1 / 5 / -1;
+  display: grid;
+  grid-template-columns: var(--rack-grid);
+  align-items: center;
+  gap: var(--send-gap);
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  z-index: 1;
+}
+.arena-layout .tile-workspace .tile-edit-form .censored-word-input {
+  min-width: 0;
+  width: 100%;
+  min-height: 44px;
+  margin: 0;
+  align-self: stretch;
+  align-items: center;
+  background: none;
+  border-radius: 0;
+  border: 0;
+  box-shadow: none;
+}
+.arena-layout .tile-edit-form .censored-word-input input,
+.arena-layout .tile-edit-form .censored-word-input input:focus,
+.arena-layout .tile-edit-form .censored-word-input .censored-word-cover {
+  display: block;
+  min-width: 0;
+  padding: 10px 6px;
+  width: 100%;
+  height: 100%;
+  background: none;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  outline: none;
+  font: 500 21px/24px ui-monospace, monospace;
+  color: transparent;
+  caret-color: transparent;
+  cursor: text;
+}
+.arena-layout .tile-workspace .censored-word-input input::placeholder { color: transparent; opacity: 0 }
+.arena-layout .tile-workspace:has(input:focus) .word-tile-rack::before {
+  content: "";
+  position: absolute;
+  inset: auto 8% 0;
+  border-bottom: 2px solid var(--atlas-gold);
+}
+.arena-layout .tile-workspace.tiles-rejected .word-tile-rack::before { border-color: var(--arena-pink) }
+.arena-layout .tile-workspace:has(.censored-word-input[data-native-edit]) .word-tile-rack { opacity: 0 }
+.arena-layout .tile-edit-form .censored-word-input[data-native-edit] input,
+.arena-layout .tile-edit-form .censored-word-input[data-native-edit] .censored-word-cover {
+  height: 44px;
+  color: var(--atlas-paper);
+  caret-color: var(--atlas-gold);
+  box-shadow: 0 2px var(--atlas-gold);
+}
+.arena-layout .tile-edit-form .censored-word-input[data-native-edit] .censored-word-cover { top: 50%; transform: translateY(-50%); box-shadow: none }
+.arena-layout .board .tile-edit-form .primary {
+  min-height: 48px;
+  padding: 10px;
+  font: 700 16px var(--atlas-body);
+  letter-spacing: 0;
+  background: var(--atlas-gold);
+  color: var(--atlas-ink);
+  border: 1px solid var(--atlas-ink);
+  border-radius: 8px;
+  box-shadow: 0 3px var(--atlas-ink);
+}
+.arena-layout .board .tile-edit-form .primary:disabled { opacity: .75; box-shadow: none }
+.arena-layout .board .tile-edit-form .primary:enabled:hover { background: #ffda86 }
+.arena-layout .board .tile-edit-form .primary:enabled:active { transform: translateY(2px); box-shadow: none }
+.arena-layout .tile-workspace.tiles-rival .tile-edit-form { display: none }
+.arena-layout .tile-workspace.tiles-rival .word-tile-rack { grid-column: 1/-1; cursor: default }
+@media(max-width: 600px) {
+  .arena-layout .arena .board .tile-workspace { --send-width: 77px; --send-gap: 8px; padding-inline: 0 }
+  .arena-layout .tile-workspace .tile-edit-form .primary { padding: 8px 5px; font-size: 14px; min-height: 44px; gap: 4px }
+  .arena-layout .tile-workspace .tile-edit-form .primary svg { display: none }
+  .arena-layout .tile-workspace .rack-instruction { flex: 1 1 70px; font-size: 13px }
+  .arena-layout .tile-workspace > :is(.accepted-word,.tile-rack-label,.attempt-meter) { font-size: 12px }
+  .arena-layout .board-playing .bomb-timer .bomb-body { width: 54px; height: 54px }
+  .arena-layout .board-playing .bomb-timer .bomb-body span { font-size: 16px }
+}
+html[data-compact-viewport=true] .arena-layout .board-playing:has(.tile-edit-form input:focus) .word-tile-rack {
+  min-height: 44px;
+  padding: 4px 0 9px;
+  max-height: none;
+  overflow: visible;
+}
+.arena-layout .board .word-feedback > span { color: #772f24; background: #ffe4d8; border: 1px solid #c46a54; border-radius: 6px }
+.arena-layout .board .word-feedback b { background: #933b2c; color: #fff }
+.arena-layout .arena .arena-bottom { background: var(--atlas-surface); color: var(--atlas-text) }
+.arena-layout .arena-bottom :is(.word-power, .turn-meta, .turn-footer, .casual-powers > small, .fine) {
+  font-size: 13px;
+  color: var(--atlas-muted);
+  line-height: 1.4;
+}
+.arena-layout .arena-bottom .word-power { background: var(--arena-soap); border-radius: 6px; color: var(--atlas-text) }
+.arena-layout .arena-bottom .word-power span { font-size: 12px }
+.arena-layout .arena-bottom .casual-power-tiles { gap: 8px }
+.arena-layout .arena-bottom .casual-power-tiles button {
+  border-radius: 7px;
+  border: var(--arena-edge);
+  color: var(--atlas-text);
+  background: var(--arena-soap);
+  font-size: 13px;
+  padding: 6px 10px;
+}
+.arena-layout .casual-power-tiles button:enabled:hover { background: var(--arena-pressed) }
+.arena-layout .casual-power-tiles button:enabled:active { transform: translateY(2px) }
+.arena-layout .casual-power-tile {
+  font-family: var(--atlas-display);
+  background: var(--atlas-gold);
+  border-color: var(--atlas-ink);
+  color: var(--atlas-ink);
+  box-shadow: 0 2px var(--atlas-ink);
+}
+.arena-layout .casual-power-tiles button:disabled .casual-power-tile { background: var(--atlas-paper) }
+.arena-layout .casual-powers [role=status]:not(:empty) { font-weight: 700; color: var(--atlas-text); font-size: 14px }
+
+/* History is a ruled list with a shared last-letter highlight. */
+.arena-layout .arena-side .side-title { color: var(--atlas-text); border-color: var(--atlas-line); font: 700 13px var(--atlas-body); letter-spacing: .06em }
+.arena-layout .alphabet-panel p, .arena-layout .trail .trail-learning-hint { font-size: 13px; color: var(--atlas-muted); line-height: 1.4 }
+.arena-layout .alphabet-grid { gap: 3px; grid-template-columns: repeat(13, minmax(0,1fr)) }
+.arena-layout .alphabet-grid span { background: var(--arena-soap); border: 0; box-shadow: none; color: var(--atlas-muted); font: 600 13px var(--atlas-display) }
+.arena-layout .alphabet-grid span.collected { color: var(--atlas-ink); background: var(--atlas-gold); box-shadow: 0 1px var(--atlas-ink); animation: atlas-arrive .19s ease-out }
+.arena-layout .word-list > .word-meaning { border-bottom: var(--arena-edge) }
+.arena-layout .word-list .word-meaning > summary { gap: 8px }
+.arena-layout .word-list .word-meaning > summary > b { color: var(--atlas-text); font: 600 18px/1.2 var(--atlas-display); text-decoration: none }
+.arena-layout .word-list .word-meaning > summary:hover { background: var(--arena-soap) }
+.arena-layout .word-list .word-meaning > summary > b em { font-style: normal; background: var(--atlas-gold); color: var(--atlas-ink); padding: 0 .08em }
+.arena-layout .word-list .word-meaning > summary > span { font-size: 11px; font-weight: 750; line-height: 1.25 }
+.arena-layout .word-list .word-you { color: var(--atlas-text) }
+.arena-layout .word-list .word-them { color: var(--atlas-muted) }
+.arena-layout .word-list .word-you::before, .arena-layout .word-list .word-them::before {
+  content: "";
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  margin-right: 4px;
+  border-radius: 50%;
+}
+.arena-layout .word-list .word-you::before, .arena-layout .trail-foot .purple-dot { background: var(--atlas-green) }
+.arena-layout .word-list .word-them::before, .arena-layout .trail-foot .coral-dot { background: #c45341 }
+.arena-layout .trail-foot { color: var(--atlas-muted); border-top: var(--arena-edge); font-size: 12px }
+
+/* The medal opens into a warm sun on a win. No overlay blocks rematch or sharing. */
+.shell .arena .board.board-results {
+  background: var(--arena-soap);
+  color: var(--atlas-text);
+  border-bottom: var(--arena-edge);
+}
+.shell .arena .board.board-results:has(.result-tiles .game-tile:nth-child(3)) {
+  background: #fff0c8 url('/arena-orbits.svg') center / cover no-repeat;
+  color: var(--atlas-ink);
+}
+.shell .arena .board.board-results:has(.result-tiles .game-tile:nth-child(3)) :is(h2, p, .player-link, .player-label, .mini-label, .result-streak, .elo-breakdown) { color: var(--atlas-ink) }
+.shell .arena .board-results .center-stage > h2 { font: 650 clamp(27px, 3vw, 38px)/1.1 var(--atlas-display); text-wrap: balance }
+.shell .arena .board-results .result-tiles .game-tile { animation: atlas-arrive .34s ease-out both }
+.shell .arena .board-results .result-tiles .game-tile:nth-child(2) { animation-delay: .08s }
+.shell .arena .board-results .result-tiles .game-tile:nth-child(3) { animation-delay: .16s }
+.arena-layout .board-results .result-streak { font: 600 14px var(--atlas-body) }
+.arena-layout .board-results .rematch-controls button { min-height: 44px; border-radius: 7px }
+
+@media(max-width: 720px) {
+  #multiplayer .private-room-setup { grid-template-columns: minmax(0, 1fr); gap: 22px }
+  #multiplayer .private-room-setup > section + section { border-top: var(--arena-edge) !important; padding-top: 22px !important }
+  #multiplayer .quick-alternatives button { padding-inline: 8px; gap: 6px; justify-content: center; text-align: center }
+  #multiplayer .quick-alternatives :is(button > svg, small) { display: none }
+  .shell .arena-idle { padding: 26px 14px; gap: 24px; min-height: 0 }
+  .shell .arena-idle-table { grid-template-columns: 1fr 1fr; gap: 18px }
+  .shell .arena-idle-table .idle-table-center { grid-column: 1/-1; grid-row: 1 }
+  .shell .arena-idle-table .idle-open-seat > svg { padding: 19px }
+  .shell .arena-idle-table .character-token { width: 80px; height: 90px }
+  .shell .arena-idle-actions button { width: 100% }
+}
+@media(max-width: 600px) {
+  .shell #multiplayer, .shell.arena-first main > :is(.lobby-disclosure, .open-rooms) { width: calc(100% - 20px); padding-inline: 16px }
+  #multiplayer .party-match-buttons button { font-size: 24px; min-height: 90px }
+  #multiplayer .party-match-buttons small { font-size: 12px; text-wrap: balance }
+  #multiplayer .party-counts { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px }
+  #multiplayer .quick-alternatives button { flex-direction: column }
+  #multiplayer .quick-alternatives b { font-size: 14px }
+  #multiplayer .menu-setup-heading h2, #multiplayer .invite-panel h2 { font-size: 27px }
+  #multiplayer .setup-footer span, #multiplayer .setup-footer button, #multiplayer .welcome-tutorial small { font-size: 13px }
+  .shell .arena-layout .arena.panel .board:not(.board-results) { background-size: auto 305px }
+  .arena-layout .arena.panel .arena-toolbar { padding: 6px 8px }
+  .arena-layout .arena.panel .arena-toolbar button { min-height: 42px; font-size: 12px }
+  .arena-layout .board-searching { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 12px 4px; justify-items: center }
+  .arena-layout .board-searching > .center-stage { grid-column: 1/-1; grid-row: 1; width: 100% }
+  .arena-layout .board-searching .center-stage > p { font-size: 13px }
+  .arena-layout .board-searching .search-tiles { gap: 6px }
+  .arena-layout .board-searching .search-tiles .game-tile { width: 30px; height: 35px; font-size: 22px }
+  .arena-layout .arena .board:not(.board-results) .center-stage > .mini-label, .arena-layout .arena .board:not(.board-results) .center-stage .round-label { font-size: 10px; letter-spacing: 0 }
+  .arena-layout .board .letter-choice > :is(p, small) { font-size: 11px }
+  .arena-layout .letter-options { gap: 5px; padding: 0; grid-template-columns: repeat(2, minmax(0, 1fr)) }
+  .arena-layout .letter-options button { min-width: 38px }
+  .arena-layout .board .bomb-body span { font-size: 15px }
+  .arena-layout .board .bomb-body small { font-size: 9px }
+  .arena-layout .tile-rack-label, .arena-layout .attempt-meter, .arena-layout .accepted-word { font-size: 11px }
+  .arena-layout .board .tile-edit-form .primary { font-size: 14px; padding-inline: 10px }
+  .arena-layout .board .player > .seat-turn, .arena-layout .board .seat-playing > .seat-turn { font-size: 9px; padding: 3px 2px; letter-spacing: 0 }
+  .arena-layout .room-seats { grid-template-columns: repeat(auto-fit, minmax(min(90px,100%), 1fr)); gap: 8px }
+  .arena-layout .room-controls > button { flex: 1 1 auto }
+  .arena-layout .room-heading > button { width: 100% }
+}
+@media(max-width: 380px) {
+  .shell #multiplayer .multiplayer-heading { gap: 8px }
+  .shell #multiplayer .multiplayer-heading h2 { font-size: 26px }
+  #multiplayer .party-match-buttons button { font-size: 20px }
+  #multiplayer .private-room-setup .room-privacy button { flex-wrap: wrap; padding-inline: 5px }
+  #multiplayer .setup-footer { flex-wrap: wrap }
+  .arena-layout .tile-edit-form .primary svg { display: none }
+}
+@keyframes atlas-arrive {
+  from { opacity: 0; transform: translateY(6px) }
+  to { opacity: 1; transform: translateY(0) }
+}
+@keyframes atlas-life {
+  45% { transform: scale(.65) rotate(-9deg) }
+}
+@keyframes atlas-urgent {
+  to { box-shadow: 0 0 0 4px #ff998546 }
+}
+/* Light follows the score's eight-beat breath. The field is outside the input,
+   never a hit target. Glyphs and callouts sit above the rack, below the controls. */
+.shell .arena-idle .idle-seat > b,
+.shell .arena-idle .idle-table-center > span,
+.shell .arena-idle .idle-seat.idle-open-seat > span,
+.shell .arena-idle .arena-idle-heading > p,
+.shell .arena-idle .arena-idle-actions p { color: var(--atlas-paper) }
+.arena-layout .board { isolation: isolate }
+.arena-layout .board .atlas-field {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  user-select: none;
+  overflow: clip;
+}
+.atlas-field > * { position: absolute; pointer-events: none }
+.atlas-field .atlas-starlight {
+  inset: 0;
+  background: radial-gradient(ellipse at 50% 38%, #ffdb7c90, transparent 58%),
+              url('/arena-orbits.svg') center top / 100% auto no-repeat;
+  opacity: var(--sky-energy);
+  transition: opacity 1.6s ease-in-out;
+  animation: atlas-breathe var(--arena-breath, 5s) var(--arena-phase, 0s) ease-in-out infinite;
+}
+.atlas-field[data-final=true] .atlas-starlight {
+  background: radial-gradient(ellipse at 50% 35%, #ffd6799e, transparent 64%),
+              url('/arena-orbits.svg') center top / 100% auto no-repeat;
+  opacity: calc(var(--sky-energy) + .1);
+}
+.shell .arena-layout .arena.panel .board.board-playing:has(> .atlas-field[data-final=true]) {
+  background-color: #082c39ba;
+  transition: background-color 1.4s ease;
+}
+.board-playing .atlas-ripple {
+  top: 32%;
+  left: 50%;
+  width: min(80%, 520px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  border: 1px solid #ffde8d;
+  opacity: 0;
+  animation: atlas-resonate .85s cubic-bezier(.2,.7,.3,1);
+}
+.atlas-field .atlas-pass, .atlas-field .atlas-power-time {
+  left: 0;
+  top: 0;
+  z-index: 5;
+  opacity: 0;
+  display: grid;
+  place-items: center;
+  min-width: 32px;
+  min-height: 36px;
+  padding-inline: 4px;
+  background: var(--atlas-gold);
+  border: 1px solid var(--atlas-ink);
+  border-radius: 5px;
+  box-shadow: 0 2px var(--atlas-ink);
+  color: var(--atlas-ink);
+  font: 400 22px/1 var(--atlas-display);
+}
+.atlas-field .atlas-pass {
+  font-size: 30px;
+  color: var(--atlas-gold);
+  text-shadow: 0 2px 3px #102e35;
+  border: 0;
+  background: none;
+  box-shadow: none;
+}
+.atlas-field .atlas-power-time {
+  min-height: 25px;
+  min-width: 38px;
+  background: #ffbea5;
+  font: 700 14px var(--atlas-body);
+}
+.atlas-field .atlas-power-time[data-good=true] { background: #baefd0 }
+.arena-layout .board .accepted-word { animation: none }
+.atlas-linked-word {
+  display: inline-block;
+  max-width: 100%;
+  color: var(--atlas-paper);
+  font-size: 15px;
+  font-weight: 650;
+}
+.atlas-linked-word i {
+  display: inline-block;
+  font-style: normal;
+  animation: atlas-letter-wave 165ms ease-out;
+}
+.arena-layout .board .word-tile { animation: atlas-key 94ms ease-out }
+.arena-layout .board .tiles-rejected .word-tile-rack { animation: atlas-refuse 175ms ease-out }
+.arena-layout .board .tiles-rejected .tile-edit-form { animation: none }
+.arena-layout .board .tiles-rejected .word-feedback > span { animation: atlas-arrive .16s ease-out }
+.arena-layout .board .letter-options button { animation: atlas-arrive 180ms ease-out both }
+.arena-layout .board .letter-options button:nth-child(2) { animation-delay: 35ms }
+.arena-layout .board .letter-options button:nth-child(3) { animation-delay: 70ms }
+.arena-layout .board .letter-options button:nth-child(4) { animation-delay: 105ms }
+
+/* A change of seats and the last-two transition are visible without sound. */
+.arena-layout .room-seats > .seat-filled .seat-avatar,
+.arena-layout .board-playing > :is(.player,.table-seat) { animation: atlas-seat 360ms cubic-bezier(.18,.68,.33,1) }
+.arena-layout .board .player-right { --seat-shift: 7px }
+.arena-layout .room-seats > .seat-empty { animation: atlas-arrive 260ms ease-out }
+.arena-layout .board .seat-out { animation: atlas-depart 430ms ease-out }
+.arena-layout .board .seat-out .character-token { opacity: .6; transition: opacity .38s ease-out }
+.arena-layout .board .table-seat { transition: background-color .28s ease, border-color .28s ease, opacity .42s ease }
+.arena-layout .board-playing .character-token .character-drawing,
+.arena-idle-table .character-drawing {
+  animation: atlas-idle var(--arena-breath, 5s) var(--arena-phase, 0s) ease-in-out infinite;
+  transform-origin: 50% 83%;
+}
+.arena-layout .board-playing .player-turn .character-drawing,
+.arena-layout .board-playing .seat-playing .character-drawing {
+  animation: atlas-receive 320ms ease-out, atlas-idle var(--arena-breath, 5s) var(--arena-phase, 0s) ease-in-out infinite;
+}
+.arena-layout .board-playing .seat-out .character-drawing { animation: none }
+.arena-layout .board-playing .bomb-danger .bomb-body { animation-duration: .313s }
+.arena-layout .board:has(.bomb-danger) .atlas-starlight { animation-duration: 2.5s }
+.arena-layout .board .clock-bar > i { transition: transform 105ms linear }
+.arena-layout .arena .turn-banner { transition: background-color .3s ease }
+.arena-layout .arena .turn-mine > span:first-child { animation: atlas-receive .3s ease-out }
+.arena-layout .arena .turn-other > span:first-child { animation: atlas-arrive .3s ease-out }
+.arena-layout .arena .board-exploding { animation: none }
+.arena-layout .board-exploding .impact-flash { display: none }
+.arena-layout .board-exploding .blast-origin { opacity: .54 }
+.arena-layout .board-exploding .blast-origin :is(.smoke-puff,.blast-debris,.fireball) { display: none }
+.arena-layout .board-exploding .explosion-overlay { background: transparent }
+.arena-layout .board-exploding .impact-caption { border-radius: 8px; border: 1px solid var(--atlas-gold); animation: atlas-arrive .3s ease-out }
+.arena-layout .casual-power-tiles button:nth-child(1) .power-earned { animation: atlas-stamp .34s ease-out }
+.arena-layout .casual-power-tiles button:nth-child(2) .power-earned { animation: atlas-rise .44s ease-out }
+.arena-layout .casual-power-tiles button:nth-child(3) .power-earned { animation: atlas-fall .42s ease-out }
+.arena-layout .casual-power-tiles button { transition: background-color .16s ease, transform .09s ease }
+.arena-layout .arena-bottom .casual-powers [role=status]:not(:empty) { animation: atlas-arrive .23s ease-out }
+.arena-layout .board-results .atlas-starlight { opacity: .06; animation: none }
+.arena-layout .board-results .atlas-field[data-finish=win] .atlas-starlight {
+  background: url('/arena-orbits.svg') center/cover no-repeat;
+  animation: atlas-victory 2.7s cubic-bezier(.23,.72,.35,1) both;
+  opacity: 0;
+}
+.arena-layout .board-results .atlas-field[data-finish=loss] .atlas-starlight { animation: atlas-dusk 2.2s ease-out }
+.arena-layout .board-results .center-stage h2 { animation: atlas-arrive .51s .12s ease-out both }
+.arena-layout .board-results .rematch-controls { animation: atlas-arrive .36s ease-out }
+@keyframes atlas-breathe { 50% { transform: scale(1.037) } }
+@keyframes atlas-resonate {
+  from { opacity: 0; transform: translate(-50%,-50%) scale(.1) }
+  18% { opacity: .53 }
+  to { opacity: 0; transform: translate(-50%,-50%) scale(1.07) }
+}
+@keyframes atlas-key {
+  from { transform: translateY(2px) scale(.94) }
+  67% { transform: translateY(-.5px) scale(1.018) }
+}
+@keyframes atlas-letter-wave { 46% { transform: translateY(-2px); color: var(--atlas-gold) } }
+@keyframes atlas-refuse { 34% { transform: translateX(-2px) scaleX(.992) } 68% { transform: translateX(1px) } }
+@keyframes atlas-prompt { from { opacity: .74; transform: translateY(4px) scale(.92) } 75% { transform: scale(1.024) } }
+@keyframes atlas-seat { from { opacity: .5; translate: var(--seat-shift, -7px) 3px } }
+@keyframes atlas-depart { from { opacity: 1 } 55% { translate: 0 4px } to { opacity: .68 } }
+@keyframes atlas-idle { 50% { transform: translateY(-1.6px) scaleY(1.01) } }
+@keyframes atlas-receive { 40% { scale: 1.045 } }
+@keyframes atlas-stamp { 36% { scale: 1.09 .93 } 68% { scale: .96 1.06 } }
+@keyframes atlas-rise { 30% { translate: 0 -6px; scale: 1.08 } }
+@keyframes atlas-fall { from { translate: 0 -10px; opacity: .45 } 65% { translate: 0 1px } }
+@keyframes atlas-victory {
+  from, 6% { transform: scale(.7); opacity: 0 }
+  28% { opacity: .94 }
+  to { transform: scale(1.38); opacity: 0 }
+}
+@keyframes atlas-dusk { from { opacity: .3; transform: scale(1.16) } to { opacity: .06; transform: scale(1) } }
+@media(max-width: 600px) {
+  .atlas-field .atlas-starlight, .atlas-field[data-final=true] .atlas-starlight { background-size: auto 305px }
+  .atlas-field .atlas-pass { min-width: 26px; min-height: 29px; font-size: 18px }
+  .atlas-linked-word { font-size: 13px }
+}
+/* A selected seat settles into place. The action follows, with a single
+   highlight when the host has enough guests to start the room. */
+html:not([data-effects=low]) #multiplayer :is(.party-counts, .difficulty-cards, .room-privacy) button[aria-pressed=true] {
+  animation: atlas-selection 195ms ease-out;
+}
+html:not([data-effects=low]) .arena-layout .room-controls .primary:enabled { animation: atlas-ready .64s ease-out }
+#multiplayer .quick-alternatives button > svg { transition: translate .16s ease-out }
+@media(hover: hover) {
+  html:not([data-effects=low]) #multiplayer .quick-alternatives button:hover:enabled > svg { translate: 3px 0 }
+}
+@keyframes atlas-selection { from { transform: scale(.978) } 68% { transform: scale(1.012) } }
+@keyframes atlas-ready { from { outline: 2px solid var(--atlas-gold); outline-offset: 1px } to { outline: 2px solid transparent; outline-offset: 5px } }
+html[data-effects=low] .arena-layout .board .arena-required { animation: none }
+html[data-effects=low] :is(.arena-layout,.arena-idle) :is(.atlas-ripple,.atlas-pass,.atlas-starlight,.character-drawing,.blast-origin,.atlas-linked-word i) { animation: none !important }
+html[data-effects=low] .atlas-field .atlas-starlight { opacity: .07 }
+html[data-motion=reduced] .atlas-field > :is(.atlas-pass,.atlas-power-time) { display: none }
+@media(prefers-reduced-motion: reduce) {
+  html:not([data-motion=full]) .atlas-field > :is(.atlas-pass,.atlas-power-time) { display: none }
+}
+html[data-motion=reduced] :is(#multiplayer,.arena-layout,.arena-idle),
+html[data-motion=reduced] :is(#multiplayer,.arena-layout,.arena-idle) * { animation: none !important; transition: none !important }
+@media(prefers-reduced-motion: reduce) {
+  html:not([data-motion=full]) :is(#multiplayer,.arena-layout,.arena-idle),
+  html:not([data-motion=full]) :is(#multiplayer,.arena-layout,.arena-idle) * { animation: none !important; transition: none !important }
+}

@@ -1,0 +1,367 @@
+/* Atlas pages share a single reading surface above the meadow. */
+:is(.community-hub, .community-board, .leaderboard, .guide.panel, .search-guide, .modal, .recovery-reminder) {
+  --atlas-wash: color-mix(in srgb, var(--atlas-green) 7%, var(--atlas-surface));
+  --atlas-rule: 1px solid var(--atlas-line);
+  --atlas-gutter: clamp(18px, 3vw, 38px);
+  color: var(--atlas-text);
+  font-family: var(--atlas-body);
+  min-width: 0;
+}
+.shell main > :is(.community-hub, .leaderboard.panel, .guide.panel),
+main.search-guide.panel {
+  width: 100%;
+  max-width: 1024px;
+  margin: clamp(16px, 3vw, 40px) auto;
+  padding: var(--atlas-gutter);
+  border: 1px solid var(--atlas-ink);
+  border-radius: 14px;
+  background: var(--atlas-surface);
+  box-shadow: 0 4px 0 #102e3530;
+}
+main.search-guide.panel { width: min(880px, 100% - 32px); line-height: 1.7 }
+.shell .community-hub .community-title h1, main.search-guide.panel h1,
+.shell .guide.panel > h2, .shell .leaderboard :is(h2, .leaderboard-heading h2) {
+  margin: 0 0 12px;
+  padding: 0;
+  border: none;
+  box-shadow: none;
+  background: none;
+  font: 650 clamp(34px, 4.5vw, 52px)/1.08 var(--atlas-display);
+  color: var(--atlas-text);
+  letter-spacing: -.038em;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+.shell :is(.community-hub, .community-board, .leaderboard, .guide, .modal) .mini-label,
+.shell .modal .profile-kicker { color: var(--atlas-muted); font: 700 12px/1.5 var(--atlas-body); letter-spacing: .1em; text-transform: uppercase }
+.shell .leaderboard .mini-label, .shell .guide > .mini-label { display: block; margin-bottom: 6px }
+.shell :is(.community-hub, .leaderboard, .guide.panel, .modal.panel) p,
+main.search-guide.panel :is(p, li) { color: var(--atlas-muted); line-height: 1.6; font-size: 15px }
+.shell :is(.community-hub, .leaderboard, .guide.panel, .modal.panel) .fine { font-size: 14px; color: var(--atlas-muted); overflow-wrap: anywhere }
+.shell :is(.community-hub, .community-board, .leaderboard, .guide.panel, .modal.panel) .error { color: var(--coral) }
+.shell :is(.community-hub, .community-board, .leaderboard, .guide, .modal) :is(button, input, select, summary, textarea, a):focus-visible,
+main.search-guide :is(a, summary):focus-visible {
+  outline: 2px solid var(--atlas-text);
+  outline-offset: 2px;
+}
+.shell :is(.community-hub, .community-board, .leaderboard, .guide, .modal) .player-link {
+  font-family: var(--atlas-display);
+  color: var(--atlas-text);
+  font-weight: 650;
+}
+.shell :is(.community-hub, .community-board, .leaderboard, .guide, .modal) .player-link:enabled:hover { text-underline-offset: 4px }
+
+/* Friends and spectators. Use the arena's dial and high contrast where there's live play. */
+.shell .community-hub .community-title {
+  align-items: center;
+  gap: 18px;
+  flex-wrap: wrap;
+  border-bottom: var(--atlas-rule);
+  margin-bottom: 20px;
+}
+.shell .community-hub .community-title p { margin: 0 }
+.shell :is(.hub-tabs, .live-filters, .board-channels) button {
+  font: 650 14px/1.25 var(--atlas-body);
+  min-height: 44px;
+  border-radius: 7px;
+  border: var(--atlas-rule);
+  background: var(--atlas-surface);
+  color: var(--atlas-text);
+  transition: background .16s ease, transform .16s ease;
+}
+.shell :is(.hub-tabs, .live-filters, .board-channels) button:hover { background: var(--atlas-wash) }
+.shell :is(.hub-tabs, .live-filters, .board-channels) button:enabled:active { transform: translateY(1px) }
+.shell .community-hub :is(.hub-tabs,.live-filters) button.chosen,
+.shell .community-board .board-channels button.chosen {
+  background: var(--atlas-gold);
+  color: var(--atlas-ink);
+  border: 1px solid var(--atlas-ink);
+  outline: 0;
+}
+.shell .community-hub :is(.hub-tabs, .live-filters) button.chosen:focus-visible,
+.shell .community-board .board-channels button.chosen:focus-visible { outline: 2px solid var(--atlas-text); outline-offset: 2px }
+.shell .community-hub .live-filters button { padding: 8px 14px }
+.shell .community-hub .live-games { grid-template-columns: repeat(auto-fit, minmax(min(256px, 100%), 1fr)); gap: 14px }
+.shell .community-hub :is(.live-game, .watch-table, .watch-trail) {
+  border: var(--atlas-rule);
+  border-radius: 9px;
+  box-shadow: none;
+  background: var(--atlas-wash);
+  color: var(--atlas-text);
+}
+.shell .community-hub .live-game { padding: clamp(16px, 2.5vw, 24px) }
+.shell .community-hub .live-label { font: 650 13px var(--atlas-body); color: var(--atlas-text); letter-spacing: .02em }
+.shell .community-hub .live-label i { background: var(--atlas-green); box-shadow: 0 0 0 3px #155e4822 }
+.shell .community-hub :is(.live-game, .friends-section, .watch-trail) h2 { font: 650 25px/1.2 var(--atlas-display); color: var(--atlas-text); letter-spacing: -.02em }
+.shell .community-hub .community-empty-state {
+  position: relative;
+  padding: 28px 16px;
+  border: 0;
+  max-width: 580px;
+  margin: auto;
+}
+.shell .community-hub .community-empty-state::before {
+  content: "";
+  display: block;
+  width: min(230px, 100%);
+  height: 95px;
+  margin: 0 auto 18px;
+  background: url('/arena-orbits.svg') center/contain no-repeat;
+  filter: contrast(.9) brightness(.72);
+}
+.shell .community-hub .community-empty-state h2 { color: var(--atlas-text); font: 650 clamp(25px, 3vw, 32px)/1.15 var(--atlas-display); margin: 0 0 12px }
+.shell .community-hub .community-empty-state p { max-width: 42ch; margin: 0 auto 18px; text-wrap: balance }
+.shell .community-hub .friends-section { padding: 18px 0 0; background: none; border: none; border-top: var(--atlas-rule); margin-top: 20px }
+.shell .community-hub .friends-section h2 { margin: 0 0 14px }
+.shell .community-hub .friend-row { border: 0; border-bottom: var(--atlas-rule); border-radius: 0; background: none; margin: 0; padding: 14px 0; gap: 14px }
+.shell .community-hub .friend-info small { color: var(--atlas-muted); font-size: 13px }
+.shell .community-hub .friend-buttons { flex-wrap: wrap; gap: 8px }
+.shell .community-hub :is(.watch-heading, .watch-center) { background: #124f43; color: var(--atlas-paper); border: 0 }
+.shell .community-hub .watch-heading { font-size: 14px; flex-wrap: wrap; gap: 8px }
+.shell .community-hub .watch-center {
+  background: #124f43 url('/arena-orbits.svg') center/cover no-repeat;
+  background-blend-mode: soft-light;
+}
+.shell .community-hub .watch-center h2 { color: var(--atlas-paper); font: 650 clamp(23px, 3.5vw, 36px)/1.1 var(--atlas-display); overflow-wrap: anywhere }
+.shell .community-hub .watch-center :is(p, .watch-turn, .watch-draft > span:not(.game-tile)) { color: #daede0 }
+.shell .community-hub .watch-center .clock-display { color: var(--atlas-gold) }
+.shell .community-hub .watch-center .clock-warning { color: #ff9887 }
+.shell .watch-players .watch-player { min-width: 0; background: var(--atlas-surface); border: var(--atlas-rule); border-radius: 8px; color: var(--atlas-text) }
+.shell .watch-players .watch-player.watch-active { border-color: var(--atlas-text); box-shadow: inset 0 0 0 2px var(--atlas-gold) }
+.shell .watch-players .watch-player .player-link { overflow-wrap: anywhere; max-width: 100% }
+.shell .watch-players .watch-player .hearts { color: #bc4c38 }
+.shell .watch-players .watch-player > span:not(.game-tile,.rank-badge) { font-size: 12px; color: var(--atlas-text) }
+.shell .watch-trail ol li { background: var(--atlas-surface); border: var(--atlas-rule); border-radius: 6px }
+
+/* Chat also appears inside the narrower game sidebar. */
+.shell .lobby-disclosure .community-board { border: 0; border-top: var(--atlas-rule); padding: 16px 0; border-radius: 0; box-shadow: none; margin: 12px 0 0 }
+.shell .community-board .community-heading h2 { font: 650 23px/1.12 var(--atlas-display); color: var(--atlas-text) }
+.shell .community-board .board-channels button { font-size: 13px; padding: 6px 9px }
+.shell .community-board .board-channels > span, .shell .community-board .board-note { color: var(--atlas-muted); font-size: 12px; line-height: 1.45 }
+.shell .community-board .community-messages { background: var(--atlas-wash); border: var(--atlas-rule); border-radius: 6px; scrollbar-width: thin }
+.shell .community-board .community-messages article { border-color: var(--atlas-line); overflow-wrap: anywhere }
+.shell .community-board .community-messages article :is(b,p) { color: var(--atlas-text); font-size: 14px }
+.shell .community-board .community-messages article :is(time,.text-button,.sender-kind) { color: var(--atlas-muted); font-size: 11px }
+.shell .community-board .community-compose input { background: var(--atlas-surface); color: var(--atlas-text); border-radius: 6px; border-color: var(--atlas-muted); min-width: 0; font-size: 16px }
+.shell .community-board .community-compose .primary { min-height: 44px; padding-inline: 12px; font: 650 14px var(--atlas-body); border-radius: 6px }
+
+/* Standings. Keep the exact 72px stride used by the virtual scroller and pinned row. */
+.shell .leaderboard .leaderboard-heading { gap: 16px; margin-bottom: 24px }
+.shell .leaderboard .leaderboard-heading p { margin: 0 }
+.shell .leaderboard .ladder-tiers { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 12px 6px; border-block: none; margin-block: 18px; padding-block: 0 }
+.shell .leaderboard .ladder-tiers > div { border: 0; text-align: center; background: none; padding: 10px 0; min-width: 0 }
+.shell .leaderboard .ladder-tiers b { display: flex; align-items: center; flex-direction: column; color: var(--atlas-text); font: 650 15px var(--atlas-display); gap: 6px }
+.shell .leaderboard .ladder-tiers b svg {
+  color: var(--rank-color);
+  width: 34px;
+  height: 34px;
+  padding: 6px;
+  border: 1px solid;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--rank-color) 14%, var(--atlas-paper));
+}
+.shell .leaderboard .ladder-tiers small { color: var(--atlas-muted); font-size: 12px }
+.shell .leaderboard .full-leaderboard { border: var(--atlas-rule); border-radius: 9px; overflow: hidden }
+.shell .leaderboard .ladder-toolbar { background: var(--atlas-wash); padding: 16px; gap: 12px; flex-wrap: wrap }
+.shell .leaderboard .ladder-toolbar .mini-label { margin: 0; font-size: 11px; color: var(--atlas-muted) }
+.shell .leaderboard .ladder-toolbar strong { font: 650 30px/1.1 var(--atlas-display); color: var(--atlas-text) }
+.shell .leaderboard .ladder-toolbar small, .shell .leaderboard .ladder-footer { font-size: 13px; color: var(--atlas-muted) }
+.shell .leaderboard .ladder-tools { flex-wrap: wrap; gap: 10px }
+.shell .leaderboard .ladder-tools button { font: 650 13px var(--atlas-body); min-height: 44px }
+.shell .leaderboard .ladder-columns { background: var(--atlas-ink); color: var(--atlas-paper); font-size: 11px; letter-spacing: .04em; border: 0 }
+.shell .leaderboard .ladder-row { box-sizing: border-box; height: 72px; border-bottom: var(--atlas-rule); background: var(--atlas-surface); color: var(--atlas-text) }
+.shell .leaderboard .ladder-row:hover { background: var(--atlas-wash) }
+.shell .leaderboard .ladder-row.ladder-you { background: color-mix(in srgb, var(--atlas-gold) 28%, var(--atlas-surface)); border-left-color: var(--atlas-gold) }
+.shell .leaderboard .ladder-row :is(.ladder-position, .ladder-rating b, .ladder-record) { font-size: 14px; color: var(--atlas-text); font-variant-numeric: tabular-nums }
+.shell .leaderboard .ladder-row .ladder-player .player-link { font-size: 18px; max-width: 100% }
+.shell .leaderboard .ladder-row .ladder-player > small { font-size: 10px; letter-spacing: .02em; color: var(--atlas-text); font-weight: 700 }
+.shell .leaderboard .ladder-rating small { font-size: 12px; color: var(--atlas-muted) }
+.shell .leaderboard .ladder-pinned .pin-jump { border-radius: 5px; background: var(--atlas-ink); color: var(--atlas-paper) }
+.shell .leaderboard .ranking-empty { padding: 32px 18px; border: 0; color: var(--atlas-text); font: 600 24px/1.2 var(--atlas-display) }
+.shell .leaderboard .ranking-empty p { font: 400 15px/1.5 var(--atlas-body) }
+.shell .rank-badge { border-radius: 5px; background: color-mix(in srgb, var(--rank-color) 10%, var(--atlas-surface)); color: var(--atlas-text) }
+.shell .history-list .history-row { background: none; border: none; border-bottom: var(--atlas-rule); border-radius: 0; align-items: center }
+.shell .history-list .history-row .history-outcome { padding: 7px; flex: 0 0 56px; font: 700 12px/1.3 var(--atlas-body); text-align: center; letter-spacing: .025em; border-radius: 5px }
+.shell .history-list .history-row .won { background: #cce8de; color: #104532 }
+.shell .history-list .history-row .lost { background: #ffdeca; color: #852e22 }
+.shell .history-list .history-row .player-link { font-size: 18px; line-height: 1.3; overflow-wrap: anywhere }
+.shell .history-list .history-row small { font-size: 13px; color: var(--atlas-muted) }
+.shell .history-list .history-row > b { font-size: 14px; color: var(--atlas-muted) }
+.shell .history-list .history-row > b.history-gain { color: var(--atlas-text) }
+
+/* Player book, locker and recovery. Leave the selected ink and earned colors intact. */
+.shell .modal-backdrop { background: #071e29a8; backdrop-filter: none; padding: max(10px, 2.5vmin) }
+.shell .modal-backdrop .modal.panel {
+  background: var(--atlas-surface);
+  border: 1px solid var(--atlas-ink);
+  box-shadow: 0 5px var(--atlas-ink), 0 18px 48px #061c2740;
+  color: var(--atlas-text);
+  border-radius: 14px;
+}
+.shell .modal-backdrop .modal:not(.tutorial) { padding: clamp(20px, 3vw, 32px) }
+.shell .modal-backdrop .modal > h2 {
+  margin: 8px 0 18px;
+  font: 650 clamp(28px, 3.6vw, 36px)/1.12 var(--atlas-display);
+  color: var(--atlas-text);
+  letter-spacing: -.025em;
+  overflow-wrap: anywhere;
+}
+.shell .modal-backdrop .modal:not(.public-profile) > h2 { padding-inline-end: 38px }
+.shell .modal-backdrop .modal .close {
+  width: 44px;
+  height: 44px;
+  border: var(--atlas-rule);
+  border-radius: 50%;
+  background: var(--atlas-surface);
+  color: var(--atlas-text);
+}
+.shell .modal-backdrop .modal .close:hover { background: var(--atlas-wash) }
+.shell .modal .profile-tabs { border-bottom: var(--atlas-rule); gap: 18px; margin-bottom: 20px; scroll-padding-inline: 5px }
+.shell .modal .profile-tabs button { white-space: nowrap; background: none; font: 650 14px var(--atlas-body); color: var(--atlas-muted); outline-offset: -2px; padding: 8px 2px 12px }
+.shell .modal .profile-tabs button.chosen { color: var(--atlas-text); outline: 0; background: none }
+.shell .modal .profile-tabs button.chosen::after { background: var(--atlas-gold); height: 4px; bottom: 0 }
+.shell .modal .profile-tabs button:focus-visible { outline: 2px solid var(--atlas-text) }
+.shell .modal .profile-look .look-showcase,
+.shell .modal .reward-showcase {
+  background: #124f43 url('/arena-orbits.svg') center/cover no-repeat;
+  background-blend-mode: soft-light;
+  color: var(--atlas-paper);
+  border: 1px solid var(--atlas-ink);
+  border-radius: 9px;
+  padding: 16px;
+  min-width: 0;
+}
+.shell .modal .profile-look .look-showcase > div { min-width: 0; max-width: 100% }
+.shell .modal .profile-look .look-showcase .character-token { max-width: 100% }
+.shell .modal :is(.look-showcase, .reward-showcase) h3 { color: var(--atlas-paper); font: 650 25px/1.15 var(--atlas-display); word-break: normal; overflow-wrap: anywhere }
+.shell .modal :is(.look-showcase, .reward-showcase) :is(p, small, .vault-tier) { color: #daede0; font: 450 13px/1.45 var(--atlas-body) }
+.shell .modal .reward-showcase .reward-status { color: var(--atlas-gold); background: none; font: 650 13px/1.3 var(--atlas-body); border: 0; padding: 0 }
+.shell .modal .profile-look .swatches button > span { border-radius: 50%; height: 31px; width: 31px; box-shadow: 0 2px 0 var(--atlas-ink) }
+.shell .modal .swatches small { color: var(--atlas-muted); font-size: 11px }
+.shell .modal :is(.avatar-options, .vault-grid) button {
+  border: var(--atlas-rule);
+  border-radius: 7px;
+  color: var(--atlas-text);
+  background: var(--atlas-surface);
+  box-shadow: none;
+}
+.shell .modal :is(.avatar-options, .vault-grid) button:hover { background: var(--atlas-wash); border-color: var(--atlas-text) }
+.shell .modal :is(.avatar-options, .vault-grid) button.chosen {
+  background: color-mix(in srgb, var(--atlas-gold) 22%, var(--atlas-surface));
+  color: var(--atlas-text);
+  border-color: var(--atlas-text);
+  box-shadow: inset 0 -3px var(--atlas-gold);
+}
+.shell .modal .rewards-link { font-size: 14px; color: var(--atlas-text); min-height: 44px }
+.shell .modal .vault-action { gap: 10px; flex-wrap: wrap }
+.shell .modal :is(.vault-action, .vault-grid) b { color: var(--atlas-text); font: 650 14px var(--atlas-body) }
+.shell .modal :is(.vault-action, .vault-grid) :is(small, .reward-name) { font-size: 12px; color: var(--atlas-muted); overflow-wrap: anywhere }
+.shell .modal .streak-collection { border-color: var(--atlas-line) }
+.shell .modal .streak-badge { border: var(--atlas-rule); border-radius: 7px; background: var(--atlas-wash); color: var(--atlas-text); padding: 12px 4px; overflow-wrap: anywhere }
+.shell .modal .streak-earned { background: color-mix(in srgb, var(--atlas-gold) 21%, var(--atlas-surface)); border-color: var(--atlas-text) }
+.shell .modal .streak-badge small { color: var(--atlas-muted); font-size: 12px }
+.shell .modal .public-stats { border-block: var(--atlas-rule); padding-block: 6px; gap: 2px }
+.shell .modal .public-stats b { color: var(--atlas-text); font: 650 22px/1.25 var(--atlas-display) }
+.shell .modal .public-stats small { color: var(--atlas-muted); font-size: 12px }
+.shell .modal .public-rewards span { border: var(--atlas-rule); border-radius: 5px; color: var(--atlas-text); background: var(--atlas-wash); font-size: 13px }
+.shell .modal :is(.motion-control, .profile-name, .recovery-settings, .player-safety) :is(input, select, textarea) {
+  font: 450 16px/1.4 var(--atlas-body);
+  color: var(--atlas-text);
+  background: var(--atlas-wash);
+  border: 1px solid var(--atlas-muted);
+  border-radius: 7px;
+  min-height: 44px;
+  min-width: 0;
+  max-width: 100%;
+}
+.shell .modal .recovery-settings summary, .shell .modal .player-safety summary { font-weight: 650; font-size: 15px; color: var(--atlas-text); line-height: 1.5; padding-block: 10px; cursor: pointer }
+.shell .modal :is(.recovery-settings, .motion-control, .profile-name) label { color: var(--atlas-text); font-weight: 600; font-size: 14px }
+.shell .modal .motion-control { flex-wrap: wrap; gap: 8px }
+.shell .recovery-reminder { background: var(--atlas-wash); color: var(--atlas-text); border: var(--atlas-rule); border-radius: 8px; padding: 16px }
+.shell .recovery-reminder :is(p, small) { color: var(--atlas-muted); font: 450 14px/1.5 var(--atlas-body) }
+
+/* The guide uses the same large ink title and lined sections as the other pages. */
+.shell .guide .guide-grid { gap: 4px 32px; border: 0; background: none }
+.shell .guide .guide-grid article { padding: 20px 0; color: var(--atlas-text); border-top: var(--atlas-rule) }
+.shell .guide .guide-grid b { font: 650 22px/1.25 var(--atlas-display); color: var(--atlas-text) }
+.shell .guide .guide-grid p { margin: 8px 0 0; font-size: 15px; line-height: 1.6; color: var(--atlas-muted) }
+main.search-guide.panel h2 { border-top: var(--atlas-rule); padding-top: 18px; color: var(--atlas-text); font: 650 clamp(23px, 3vw, 30px)/1.15 var(--atlas-display) }
+main.search-guide :is(details, ol) { margin: 16px 0 }
+main.search-guide summary { cursor: pointer; font-weight: 650; padding-block: 10px; line-height: 1.5 }
+main.search-guide a:not(.primary) { color: var(--atlas-text); text-underline-offset: 3px; overflow-wrap: anywhere }
+.shell .tutorial .lesson-board {
+  background: #124f43 url('/arena-orbits.svg') center/cover no-repeat;
+  background-blend-mode: soft-light;
+  color: var(--atlas-paper);
+  border-radius: 8px;
+}
+.shell .tutorial .lesson-board :is(.lesson-prompt,.lesson-board-top,.lesson-clock,.lesson-prompt b) { color: var(--atlas-paper) }
+.shell .tutorial .lesson-board :is(.lesson-prompt small,.lesson-trail mark) { color: var(--atlas-gold) }
+.shell .tutorial .lesson-hints button, .shell .tutorial .lesson-clock-actions .text-button { color: var(--atlas-text) }
+.shell .tutorial .lesson-progress li.is-current > span { background: var(--atlas-gold); color: var(--atlas-ink) }
+.shell .tutorial .lesson-form input { font-size: 16px }
+.shell .tutorial .lesson-heading h2 { color: var(--atlas-text); font: 650 27px/1.12 var(--atlas-display) }
+.shell .tutorial p.lesson-note { color: var(--atlas-muted); font: 450 12px/1.5 var(--atlas-body) }
+@media(max-width: 940px) {
+  .shell .leaderboard .ladder-tiers { grid-template-columns: repeat(4, minmax(0,1fr)); gap: 6px }
+  .shell .leaderboard .ladder-tiers > div { padding-block: 5px }
+}
+@media(max-width: 680px) {
+  .shell .community-hub .live-filters button { flex: 1 0 auto; padding-inline: 8px }
+  .shell .community-hub .hub-tabs { width: 100% }
+  .shell .community-hub .hub-tabs button { flex: 1; justify-content: center; min-width: 110px }
+  .shell .community-hub .friend-row { flex-wrap: wrap; gap: 10px }
+  .shell .community-hub .watch-trail { padding: 14px }
+  .shell .community-hub .watch-players { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(98px, 100%), 1fr)); gap: 8px; padding: 10px }
+  .shell .community-hub .watch-player { width: auto; padding: 9px 5px }
+  .shell .community-hub .watch-player .player-link { font-size: 14px }
+  .shell .leaderboard .leaderboard-heading { align-items: flex-start; flex-wrap: wrap; gap: 14px }
+  .shell .leaderboard .ladder-tools { width: 100%; justify-content: space-between; gap: 4px 8px }
+  .shell .leaderboard .ladder-tools button { font-size: 12px; padding-inline: 5px }
+  .shell .leaderboard .ladder-toolbar { padding: 12px }
+  .shell .leaderboard .ladder-tiers b { font-size: 13px }
+  .shell .leaderboard .ladder-tiers small { font-size: 11px }
+  .shell .leaderboard .ladder-tiers b svg { width: 28px; height: 28px; padding: 5px }
+  .shell .leaderboard :is(.ladder-row, .ladder-columns) { grid-template-columns: 48px minmax(0,1fr) 72px 50px; padding-inline: 8px; gap: 6px }
+  .shell .leaderboard .ladder-columns { font-size: 10px; letter-spacing: 0 }
+  .shell .leaderboard .ladder-row.ladder-you { padding-left: 5px }
+  .shell .leaderboard .ladder-row :is(.ladder-position, .ladder-record) { font-size: 11px }
+  .shell .leaderboard .ladder-player { flex-direction: column; align-items: flex-start; gap: 1px }
+  .shell .leaderboard .ladder-row .ladder-player .player-link { font-size: 14px; min-height: 24px }
+  .shell .leaderboard .ladder-rating small, .shell .leaderboard .ladder-row .ladder-player > small { font-size: 10px }
+  .shell .leaderboard .ladder-record small, .shell .leaderboard .pin-jump { display: none }
+  .shell .history-list .history-row { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 5px 10px; align-items: start }
+  .shell .history-list .history-row > b { grid-column: 2; padding-top: 0; font-size: 13px }
+  .shell .history-list .history-row .player-link { font-size: 16px }
+  .shell .history-list .history-row small { line-height: 1.45; font-size: 12px }
+  .shell .modal .profile-look { grid-template-columns: minmax(0, 1fr); gap: 18px }
+  .shell .modal .profile-look .look-showcase { padding: 10px; gap: 12px; flex-direction: row; text-align: left }
+  .shell .modal .profile-look .look-showcase .character-token { width: 84px; height: 94px }
+  .shell .modal .profile-look .look-showcase h3 { font-size: 22px }
+  .shell .modal .reward-showcase { grid-template-columns: 85px minmax(0, 1fr); gap: 4px 12px; padding: 12px }
+  .shell .modal .reward-podium, .shell .modal .reward-podium > .character-token { width: 84px; height: 96px }
+  .shell .modal .reward-caption h3 { font-size: 21px }
+  .shell .modal .vault-grid { grid-template-columns: repeat(2, minmax(0,1fr)) }
+  .shell .modal .profile-tabs { gap: 12px; margin-bottom: 16px }
+  .shell .modal .profile-tabs button { font-size: 13px }
+  .shell .guide .guide-grid { grid-template-columns: minmax(0,1fr); gap: 0 }
+}
+@media(max-width: 420px) {
+  .shell main > :is(.community-hub, .leaderboard.panel, .guide.panel) { padding-inline: 12px }
+  .shell .leaderboard :is(.ladder-row,.ladder-columns) { grid-template-columns: 39px minmax(0, 1fr) 58px 38px; padding-inline: 6px; gap: 4px }
+  .shell .leaderboard .ladder-row.ladder-you { padding-left: 3px }
+  .shell .leaderboard .ladder-rating small svg { display: none }
+  .shell .leaderboard .ladder-tiers b { font-size: 12px }
+  .shell .modal-backdrop .modal:not(.tutorial) { padding-inline: 15px }
+  .shell .modal .profile-look .swatches { grid-template-columns: repeat(3, minmax(0,1fr)) }
+  .shell .modal .accessory-options { grid-template-columns: repeat(2, minmax(0,1fr)) }
+  .shell .modal .profile-look .look-showcase small { font-size: 12px }
+  .shell .modal .streak-badges { grid-template-columns: 1fr }
+  .shell .tutorial .lesson-heading h2 { font-size: 22px }
+}
+
+@media(prefers-reduced-motion: no-preference) {
+  html:not([data-motion=reduced]) .shell main > :is(.community-hub,.leaderboard.panel,.guide.panel),
+  html:not([data-motion=reduced]) .shell .modal .profile-look .look-showcase,
+  html:not([data-motion=reduced]) .shell .modal .reward-showcase { animation: atlas-arrive .22s ease-out }
+}

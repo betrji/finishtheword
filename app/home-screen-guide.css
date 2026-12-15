@@ -1,0 +1,46 @@
+.home-screen-guide {
+ display: grid;
+ grid-template-columns: auto minmax(0, 1fr) auto;
+ gap: 10px;
+ align-items: start;
+ margin: 0 auto 12px;
+ width: min(100%, 42rem);
+ padding: 12px 8px 12px 12px;
+ box-sizing: border-box;
+ border: 1px solid #b9cfc1;
+ border-radius: 14px;
+ background: #edf4ee;
+ color: #244b3a;
+}
+html[data-theme=dark] .home-screen-guide {
+ background: #203e33;
+ border-color: #456a59;
+ color: #edf6ef;
+}
+.home-screen-guide p { margin: 0; font-size: .875rem; line-height: 1.45; color: inherit; }
+.home-screen-guide .home-screen-guide-title { margin-bottom: 3px; font-size: 1rem; font-weight: 750; }
+.home-screen-guide-icon { margin-top: 2px; }
+.home-screen-share-icon { display: inline-block; vertical-align: -.12em; }
+.home-screen-guide button { font: inherit; color: inherit; cursor: pointer; }
+.home-screen-guide button:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+.home-screen-guide button.home-screen-guide-dismiss {
+ display: grid;
+ place-items: center;
+ width: 44px;
+ height: 44px;
+ margin-top: -6px;
+ padding: 0;
+ background: transparent;
+ border: 0;
+ border-radius: 8px;
+}
+.home-screen-guide button.home-screen-guide-install {
+ min-height: 44px;
+ margin-top: 8px;
+ padding: 4px 12px;
+ border: 1px solid currentColor;
+ border-radius: 8px;
+ background: transparent;
+ font-size: .875rem;
+ font-weight: 700;
+}

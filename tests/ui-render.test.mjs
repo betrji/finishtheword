@@ -22,18 +22,56 @@ const render=()=>renderToStaticMarkup(React.createElement(Home));
 let html=render();assert(html.includes('Who gets'));assert(html.includes('Play with friends'));assert(html.includes('Open navigation'));assert(html.includes('Use dark theme'));assert.equal((html.match(/id="name"/g)||[]).length,1);assert(!html.includes('Owner analytics'));assert(!html.includes('VOL. 01'));assert(!html.includes('FIND YOUR NEXT CHALLENGE'));assert(html.includes('aria-label="Game mode"'));assert(html.includes('Lobby chat'));assert(html.includes('Table Game X'));
 explicitArena=true;html=render();assert(html.includes('Arena waiting table'));assert(html.includes('Choose a game'));assert(!html.includes('arena-welcome'));assert(!html.includes('id="name"'));assert(html.includes('aria-label="Arena"'));explicitArena=false;
 const tile=renderToStaticMarkup(React.createElement(Tile,{letter:'E'}));assert(tile.includes('aria-label="E"'));assert(tile.includes('aria-hidden="true"'));
+// The required prefix is one cue above the clock. Its accessible description
+// must include the previous suffix without adding any ghost or prefilled tiles.
+function checkArenaDraft(html,prefix,typed='',previous=''){
+ const cue=html.match(/<div class="starting-tiles arena-cue"[^>]*>(.*?)<\/div>/)?.[1];
+ assert(cue?.includes('class="mini-label"'));
+ assert.equal(cue.match(/<strong class="arena-required"[^>]*>([^<]+)<\/strong>/)?.[1],prefix);
+ assert.equal((html.match(/class="arena-required"/g)||[]).length,1);
+ const live=html.match(/<span id="arena-start"[^>]*>(.*?)<\/span>/)?.[0];
+ assert(live?.includes('role="status"')&&live.includes('aria-live="polite"')&&live.includes('aria-atomic="true"'));
+ assert(!live.includes('aria-hidden="true"'));
+ assert(live.includes(previous?`${previous} → ${prefix}`:`Start with ${prefix}`));
+ if(previous)assert(html.includes(`SUFFIX OF ${previous}`));
+ const input=html.match(/<input[^>]*aria-label="Your word"[^>]*>/)?.[0];
+ assert(input?.includes('aria-describedby="arena-start word-feedback"'));
+ assert(input.includes('value=""'),'Native input must never prefill a required prefix');
+ assert(html.includes('id="word-feedback" class="word-feedback" role="alert" aria-atomic="true"'));
+ const rack=html.match(/<div class="word-tile-rack"[^>]*>(.*?)<\/div>/)?.[1];
+ assert(rack&&!rack.includes('tile-ghost'));
+ assert.deepEqual(Array.from(rack.matchAll(/class="game-tile word-tile" aria-label="([^"]+)"/g),m=>m[1]),Array.from(typed));
+ if(!typed)assert(!rack.includes('game-tile')&&rack.includes('rack-instruction'));
+}
 for(let count=2;count<=5;count++){
  const players=Array.from({length:count},(_,i)=>({publicId:'p'+i,name:'Player '+i,rating:1000}));
  snapshot={match:{id:'game',players,you:0,turn:1,hearts:Array(count).fill(2),mistakes:5,letter:'e',prefix:'e',words:[{word:'apple',player:0}],deadline:Date.now()+15000,winner:null,practice:false,drafts:Array(count).fill('ea')},queued:false,waiting:0,now:Date.now()};
- html=render();assert(html.includes('Your streak'));assert(html.includes('5+ letters'));assert(html.includes('Word Power'));assert(html.includes('clock-display'));assert(html.includes('bomb-timer'));assert(html.includes('animated-fuse'));assert(html.includes('fuse-rope'));assert(html.includes('aria-live=\"off\"'));assert(html.includes('aria-label="Your word"'));assert(html.includes('starting-tile'));assert(html.includes('word-feedback'));assert(!html.includes('arena-welcome'));if(count>2)assert.equal((html.match(/class="table-seat/g)||[]).length,count);
+ html=render();assert(html.includes('Your streak'));assert(html.includes('5+ letters'));assert(html.includes('Word Power'));assert(html.includes('clock-display'));assert(html.includes('bomb-timer'));assert(html.includes('animated-fuse'));assert(html.includes('fuse-rope'));assert(html.includes('aria-live=\"off\"'));assert(html.includes('aria-label="Your word"'));checkArenaDraft(html,'E','EA');assert(!html.includes('arena-welcome'));if(count>2)assert.equal((html.match(/class="table-seat/g)||[]).length,count);
  assert.equal((html.match(/class="rank-badge"/g)||[]).length,count);
+ assert(html.includes('data-players="'+count+'" data-state="play"'));
+ assert(html.includes('aria-label="Match tools"'));
+ assert.equal((html.match(/aria-controls="match-panel"/g)||[]).length,3);
+ assert(html.includes('id="match-panel" hidden=""'));
+ assert(html.includes('class="fuse-dial"'));
  for(const settings of [{mode:'casual'},{mode:'ranked',practice:true},{mode:'ranked',custom:true}]){Object.assign(snapshot.match,{mode:'ranked',practice:false,custom:false},settings);assert(!render().includes('class="rank-badge"'));assert(render().includes('Your streak'));assert(!render().includes('Combined boost / loss protection'));}
  Object.assign(snapshot.match,{mode:'ranked',practice:false,custom:false});
  snapshot.match.letterChoice={id:'choice',chooser:0,options:['a','e','r','s'],startsAt:Date.now()-100,deadline:Date.now()+8000};
  html=render();assert(html.includes('CHOOSE A LETTER'));assert(!html.includes('bomb-timer'));assert(html.includes('Starting letter choices'));assert(!html.includes('aria-label="Your word"'));assert.equal((html.match(/aria-label="Choose [A-Z]"/g)||[]).length,4);
  snapshot.match.letterChoice.chooser=1;html=render();assert(html.includes('IS CHOOSING'));assert.equal((html.match(/disabled="" aria-label="Choose [A-Z]"/g)||[]).length,4);
  delete snapshot.match.letterChoice;
- snapshot.match.prefix='ing';snapshot.match.prefixKind='suffix';snapshot.match.words=[{word:'running',player:1}];snapshot.match.streaks=[{current:5,best:5}];html=render();assert(html.includes('RUNNING → ING'));assert(html.includes('Streak 6%'));assert(!html.includes('aria-hidden="true">RUNNING'));
+ snapshot.match.drafts.fill('');
+ checkArenaDraft(render(),'E');
+ snapshot.match.turn=0;
+ checkArenaDraft(render(),'E');
+ if(count===2){
+  snapshot.match.practice=true;
+  checkArenaDraft(render(),'E');
+  snapshot.match.practice=false;
+ }
+ snapshot.match.prefix='ing';snapshot.match.prefixKind='suffix';snapshot.match.words=[{word:'running',player:1}];snapshot.match.streaks=[{current:5,best:5}];
+ html=render();checkArenaDraft(html,'ING','','RUNNING');
+ assert(html.includes('RUNNING → ING'));assert(html.includes('Streak 6%'));assert(!html.includes('aria-hidden="true">RUNNING'));
+ snapshot.match.turn=1;
  snapshot.match.winner=0;snapshot.match.placements=Array.from({length:count},(_,i)=>i+1);html=render();assert(html.includes('Copy result'));assert(html.includes('aria-label="Rematch"'));assert(html.includes('Final word'));assert(html.includes('Report a word rejection or bug'));assert(html.includes('Your longest word'));assert(html.includes('Best word streak:'));assert(!html.includes('bomb-timer'));assert(html.includes('You won!'));
 }
 snapshot.match.winner=null;snapshot.match.turn=0;
@@ -52,7 +90,15 @@ snapshot.queued=true;snapshot.queuedMode='casual';snapshot.queuedCount=2;snapsho
 html=render();assert(html.includes('Finding your rival'));assert(html.includes('Cancel search'));
 for(const stale of ['Play this bot again','aria-label="Rematch"','aria-label="Result card"','Report a word rejection or bug','EASY PRACTICE','class="table-seat'])assert(!html.includes(stale),stale);
 assert(html.includes('WAITING FOR A PLAYER'));
+const previousPractice=snapshot.match;
 snapshot={match:null,queued:false,waiting:0,now:Date.now(),room:{code:'AB12',capacity:2,isHost:true,inMatch:false,players:[{publicId:'p0',name:'Player 0',isHost:true}]}};html=render();assert(html.includes('Invite friends'));assert(html.includes('AB12'));assert(html.includes('profile and friendship options'));assert(html.includes('Select a player’s name'));assert(!html.includes('arena-welcome'));
+snapshot.match=previousPractice;
+snapshot.room.isRoomMatch=false;
+html=render();assert(html.includes('Invite friends'));assert(!html.includes('Play this bot again'));assert(!html.includes('aria-label="Result card"'));
+snapshot.match={...previousPractice,custom:true,practice:false};
+assert(!render().includes('aria-label="Rematch"'));
+snapshot.room.isRoomMatch=true;
+assert(render().includes('aria-label="Rematch"'));
 snapshot={match:null,queued:true,queuedCount:2,waiting:1,now:Date.now()};html=render();assert(html.includes('Finding your rival'));assert(html.includes('Cancel search'));assert(html.includes('board-searching'));assert(html.includes('search-tiles'));assert(html.includes('WAITING FOR A PLAYER'));
 menu=true;
 html=render();assert(html.includes('arena-welcome'));assert(html.includes('Return to queue'));assert(!html.includes('Finding your rival'));
