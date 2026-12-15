@@ -1,13 +1,13 @@
 'use client';
 
 import {useState,useRef} from 'react';
-import Tile from '../tile';
-import {acceptedSound,unlockAudio} from '../../lib/sounds';
+import {acceptedSound,unlockAudio,typingSound} from '../../lib/sounds';
 
+import {FloatingEntry} from './letter-handoff';
 import {timeBonusSeconds} from '../../lib/daily';
 
-export default function QuickPractice({sound,busy,onPlay,onSkip}:{
-  sound:boolean;busy:boolean;onPlay:()=>void;onSkip:()=>void;
+export default function QuickPractice({sound,busy,onPlay,onSkip,onProgress}:{
+  onProgress:(count:number)=>void;sound:boolean;busy:boolean;onPlay:()=>void;onSkip:()=>void;
 }) {
   const [words,setWords]=useState<string[]>([]);
   const [draft,setDraft]=useState('');
@@ -23,37 +23,30 @@ export default function QuickPractice({sound,busy,onPlay,onSkip}:{
       setHint(`For this warm-up, try ${example}.`);
       return;
     }
-    if(sound){unlockAudio();acceptedSound(timeBonusSeconds(word));}
+    if(sound){unlockAudio();acceptedSound(timeBonusSeconds(word),words.length+1);}
     setWords([...words,word]);
+    onProgress(words.length+1);
     setDraft('');
     setHint('');
     field.current?.focus({preventScroll:true});
   }
 
-  return <section className="panel daily-quick-practice" aria-label="Quick practice">
+  return <section className="atlas-practice" aria-label="Quick practice">
     {won?<div className="daily-practice-win">
-      <span aria-hidden="true">✦</span>
-      <strong className="daily-time-bonus" data-seconds="2" role="status">+2s</strong>
-      <h2 role="status">Chain complete!</h2>
-      <p>EVERGREEN earned 2 seconds. The timed challenge is 12 words in 15 seconds.</p>
-      <button className="primary" disabled={busy} onClick={onPlay}>Now try it with the clock</button>
+      <h2 role="status">Chain complete! <strong className="warm-earned" data-seconds="2">+2s</strong></h2>
+      <p>You earned 2 more seconds. In the daily game, reach 12 to win and keep going for a higher score.</p>
+      <button className="primary" disabled={busy} onClick={onPlay}>Play Daily Chain</button>
     </div>:<>
       <div className="daily-practice-prompt" key={letter}>
-        {words.length>0&&<strong className="daily-time-bonus" role="status">+1s</strong>}
-        <Tile letter={letter}/>
-        <h2 aria-live="polite">Type {example}</h2>
-        <p>{words.length ? "TURTLE earned 1 second. Try EVERGREEN for 2 seconds." : "Words with 6–8 letters add 1 second. Words with 9 or more add 2 seconds total."}</p>
+        <h2 aria-live="polite">Type {example}{words.length>0&&<strong className="warm-earned">+1s</strong>}</h2>
       </div>
-      <form onSubmit={event=>{event.preventDefault();submit(draft);}}>
-        <label className="sr-only" htmlFor="practice-word">Practice word</label>
-        <div className="daily-practice-entry">
-          <input ref={field} id="practice-word" value={draft} onChange={e=>setDraft(e.target.value)} autoComplete="off" autoCorrect="off" spellCheck={false} enterKeyHint="go" maxLength={24} placeholder={example}/>
-          <button className="primary" disabled={!draft.trim()}>Link</button>
-        </div>
-      </form>
-      {hint&&<p role="status">{hint}</p>}
+      <FloatingEntry inputRef={field} id="practice-word" label="Practice word" letter={letter} submitLabel="Link"
+        value={draft} disabled={false} message={hint} onLink={()=>submit(draft)}
+        onChange={value=>{if(sound&&value!==draft){unlockAudio();typingSound()}setHint('');setDraft(value)}}>
+       {words.length?"TURTLE ends in E. Link EVERGREEN for 2 more seconds.":"Type TURTLE and press Enter to earn a second."}
+      </FloatingEntry>
       <button type="button" className="daily-practice-text" onClick={()=>submit(example)}>Use {example}</button>
     </>}
-    <button type="button" className="daily-practice-text" disabled={busy} onClick={onSkip}>Skip practice</button>
+    {!won&&<button type="button" className="daily-practice-text" disabled={busy} onClick={onSkip}>Skip practice</button>}
   </section>;
 }

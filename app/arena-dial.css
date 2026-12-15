@@ -1,0 +1,86 @@
+/* Keep the fuse above the brass rim. This artwork has no flow height of
+   its own, even when the keyboard leaves room only for the miniature dial. */
+.atlas-match .arena-layout .board-playing .clock-display.bomb-timer {
+  --brass: #ffda82;
+  --spark-color: #ffbf44;
+  --enamel: rgb(4 35 47 / 88%);
+  position: relative;
+  display: grid;
+  place-items: center;
+  flex: none;
+  margin: 0;
+  padding: 0;
+  width: var(--dial-size, 118px);
+  height: var(--dial-size, 118px);
+  font-size: var(--dial-size, 118px);
+  color: var(--brass);
+  background: radial-gradient(ellipse at 35% 12%, #98dadd33, transparent 60%), var(--enamel);
+  border-radius: 50%;
+  box-shadow: 0 .05em .16em #021e3052, inset 0 -.05em .14em #00191e6b;
+  text-shadow: none;
+  isolation: isolate;
+}
+.atlas-match .arena-layout .board-playing .clock-display.bomb-timer.bomb-danger {
+  --brass: #ff9c72;
+  --spark-color: #ff9556;
+  --enamel: rgb(104 28 21 / 94%);
+  animation: dial-urgency .5s ease-in-out infinite alternate;
+}
+@keyframes dial-urgency {
+  to { box-shadow: 0 0 0 .044em #ffb89964, 0 .05em .16em #021e3052, inset 0 -.05em .14em #500e106b }
+}
+.atlas-match .board-playing .bomb-timer .animated-fuse {
+  width: 62%;
+  height: 31%;
+  right: 0;
+  top: -19%;
+  z-index: 0;
+}
+.atlas-match .board-playing .bomb-timer .fuse-spent { stroke: #f5eac1 }
+.atlas-match .board-playing .bomb-timer .fuse-rope { stroke: var(--brass) }
+.atlas-match .board-playing .bomb-timer::before {
+  content: "";
+  position: absolute;
+  right: 17%;
+  top: -.5%;
+  width: 17%;
+  height: 9%;
+  border-radius: 25% 25% 0 0;
+  transform: rotate(28deg);
+  background: linear-gradient(90deg, #7b5c31, var(--brass) 32% 66%, #856534);
+  z-index: -1;
+}
+.atlas-match .board-playing .fuse-dial {
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  pointer-events: none;
+  inset: 0;
+}
+.atlas-match .board-playing .fuse-arc { transition: stroke-dashoffset .1s linear }
+.atlas-match .board-playing .fuse-hand { transform-origin: center; transition: transform .1s linear }
+.atlas-match .arena-layout .board-playing .bomb-timer .bomb-body {
+  width: auto;
+  height: auto;
+  background: none;
+  border: 0;
+  margin: 0;
+  padding: 0;
+  animation: none;
+  box-shadow: none;
+  color: #fff9e8;
+}
+.atlas-match .arena-layout .board-playing .bomb-timer .bomb-body::before { content: none }
+.atlas-match .arena-layout .board-playing .bomb-timer .bomb-body span {
+  font: 750 .273em/1 var(--atlas-body);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -.045em;
+  white-space: nowrap;
+}
+.atlas-match .arena-layout .board-playing .bomb-timer .bomb-body small {
+  font: 600 .56em/1 var(--atlas-body);
+  color: inherit;
+  letter-spacing: 0;
+  margin-left: .05em;
+}
+html[data-effects=low] .atlas-match .arena-layout .board-playing .bomb-timer.bomb-danger { animation: none }

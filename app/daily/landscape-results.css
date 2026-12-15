@@ -1,0 +1,68 @@
+/* A single wash over the scenery. Keep the score, plot and word history
+   on the same surface so the horizon continues through the whole result. */
+.atlas-daily .daily-finale .atlas-results {
+  --atlas-muted: var(--landscape-muted);
+  --atlas-line: var(--landscape-line);
+  --atlas-success: #0a4937;
+  --result-pin: #762607;
+  --muted: var(--atlas-muted);
+  --line: var(--atlas-line);
+  --rule: var(--line);
+  --green: var(--atlas-success);
+  --surface: var(--landscape-field);
+  --surface-soft: var(--landscape-wash);
+  background: var(--landscape-sheet);
+  border: 1px solid var(--atlas-line);
+  outline: none;
+  box-shadow: var(--landscape-shadow), inset 0 1px 0 #ffffff35;
+  -webkit-backdrop-filter: var(--landscape-soften);
+  backdrop-filter: var(--landscape-soften);
+}
+html[data-theme=dark] .atlas-daily .daily-finale .atlas-results {
+  --atlas-success: #a2f5c9;
+  --result-pin: #ffdda8;
+}
+
+@supports (background: color-mix(in srgb, red, transparent)) {
+  .atlas-daily .daily-finale .atlas-results {
+    background: linear-gradient(165deg,
+      color-mix(in srgb, var(--landscape-sheet) 92%, transparent),
+      var(--landscape-sheet) 52%,
+      color-mix(in srgb, var(--landscape-sheet) 92%, transparent));
+  }
+}
+
+.atlas-daily .daily-finale .atlas-results:focus-visible {
+  outline: 2px solid var(--atlas-text);
+  outline-offset: 3px;
+}
+.atlas-daily .atlas-results .score-compare { --marker: var(--result-pin) }
+.atlas-daily .atlas-results .result-card-title::before,
+.atlas-daily .atlas-results .result-card-title::after {
+  background: linear-gradient(to right, transparent, var(--atlas-line) 75%, var(--atlas-muted));
+}
+.atlas-daily .atlas-results :is(.secondary, .result-socials a, .result-socials button) {
+  border-color: var(--atlas-line);
+  background: var(--landscape-field);
+  box-shadow: none;
+}
+.atlas-daily .atlas-results :is(.secondary, .result-socials a, .result-socials button):hover {
+  background: var(--landscape-wash);
+}
+.atlas-daily .atlas-results select option {
+  color: var(--atlas-text);
+  background: var(--atlas-surface);
+}
+
+html[data-effects=low] .atlas-daily .daily-finale .atlas-results {
+  background: var(--landscape-sheet);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+@media (prefers-reduced-transparency: reduce), (forced-colors: active) {
+  html[data-theme] .atlas-daily .daily-finale .atlas-results {
+    background: var(--atlas-surface);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}

@@ -2,14 +2,16 @@ import {memo,type CSSProperties} from 'react';
 import {defaultAvatar,palettes,sanitizeAvatar,rankRewards,type Avatar} from '../lib/avatar';
 import RewardEmblem from './reward-emblem';
 
-/** The same printed game piece in profiles, private rooms, and the arena. */
+/** The same sun medallion in profiles, private rooms, and the arena. */
 const CharacterToken=memo(function CharacterToken({avatar=defaultAvatar}:{avatar?:Avatar}){
  const a=sanitizeAvatar(avatar),colors=palettes[a.color],reward=rankRewards.find(r=>r.accessory===a.accessory);
  return <div className={'mascot character-token shape-'+a.shape+' token-'+a.accessory} style={{'--piece-color':colors[0],'--piece-ink':colors[1],'--piece-wash':colors[2]} as CSSProperties} aria-hidden="true">
   <svg className="character-drawing" viewBox="0 0 128 144" fill="none" strokeLinecap="round" strokeLinejoin="round" focusable="false">
-   <rect className="piece-edge" x="14" y="21" width="100" height="110" rx="10"/>
-   <rect className="piece-paper" x="14" y="15" width="100" height="110" rx="10"/>
-   <path className="piece-rule" d="M24 24h80M25 112h78"/>
+   <circle className="piece-edge" cx="64" cy="74" r="57"/>
+   <circle className="piece-paper" cx="64" cy="70" r="57"/>
+   <circle className="piece-rule" cx="64" cy="70" r="52"/>
+   <circle className="piece-rule" cx="64" cy="70" r="48" strokeDasharray="1 5.28"/>
+   <path className="piece-color-tab" d="M8 62l2 6 6 2-6 2-2 6-2-6-6-2 6-2Zm112 0 2 6 6 2-6 2-2 6-2-6-6-2 6-2Z"/>
    <g className="piece-portrait">
     {a.shape==='cat'&&<path className="piece-animal" d="m33 62 1-28 23 14h14l23-14 1 28c9 29-5 44-31 44S24 91 33 62Z"/>}
     {a.shape==='bear'&&<><circle className="piece-animal" cx="37" cy="47" r="13"/><circle className="piece-animal" cx="91" cy="47" r="13"/><path className="piece-animal" d="M31 74c0-22 13-33 33-33s33 11 33 33-13 32-33 32-33-10-33-32Z"/></>}
@@ -27,7 +29,7 @@ const CharacterToken=memo(function CharacterToken({avatar=defaultAvatar}:{avatar
     {a.accessory==='laurel'&&<g className="piece-accessory"><path d="M38 96Q22 72 40 51m50 45q16-24-2-45"/><path className="piece-solid" d="m34 83-8-7 9-1-6-9 10 1-5-10 10 0m50 26 8-7-9-1 6-9-10 1 5-10-10 0"/></g>}
     {a.accessory==='halo'&&<g className="piece-accessory"><ellipse cx="64" cy="33" rx="25" ry="7"/><circle className="piece-solid" cx="84" cy="29" r="4"/></g>}
    </g>
-   <path className="piece-color-tab" d="M48 112h32v13H48z"/>
+   <path className="piece-color-tab" d="M51 117h7l6-6 6 6h7l-7 2-6 6-6-6Z"/>
    {reward&&<g className="piece-reward" transform="translate(83 97) scale(.52)"><RewardEmblem accessory={a.accessory} size={64}/></g>}
   </svg>
  </div>;

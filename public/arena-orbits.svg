@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 520" fill="none" stroke="#f8db8b" stroke-width="1">
+  <defs>
+    <path id="star" fill="#f8db8b" stroke="none" d="M0 -11 Q1 -1 9 0 Q1 1 0 11 Q-1 1 -9 0 Q-1 -1 0 -11Z"/>
+    <path id="rays" d="M0 -239v17 M0 -215v6 M0 -202v9 M11 -213l-1 15 M23 -229l-2 24 M32 -210l-1 7 M43 -204l-2 9 M55 -209l-4 15"/>
+    <g id="dial">
+      <use href="#rays"/><use href="#rays" transform="rotate(15)"/><use href="#rays" transform="rotate(30)"/>
+      <use href="#rays" transform="rotate(45)"/><use href="#rays" transform="rotate(60)"/><use href="#rays" transform="rotate(75)"/>
+    </g>
+    <g id="planet">
+      <circle r="16"/><path d="M0-12a12 12 0 010 24q12-12 0-24Z" fill="#f8db8b"/>
+      <ellipse rx="28" ry="4" transform="rotate(-22)"/>
+    </g>
+    <g id="sky">
+      <path d="M30 185l55-66 78 9 41-39 93 33 62-67M85 119 52 62M163 128 187 170" opacity=".45"/>
+      <use href="#star" x="85" y="119"/><use href="#star" x="297" y="122"/><use href="#star" x="326" y="324"/>
+      <use href="#star" x="144" y="397"/><use href="#star" x="415" y="65"/>
+      <g fill="#f8db8b">
+        <circle cx="30" cy="185" r="2"/><circle cx="163" cy="128" r="2"/><circle cx="204" cy="89" r="3"/>
+        <circle cx="359" cy="55" r="1.5"/><circle cx="52" cy="62" r="2"/><circle cx="187" cy="170" r="2"/>
+        <circle cx="390" cy="397" r="3"/><circle cx="221" cy="475" r="2"/><circle cx="46" cy="429" r="2"/>
+        <circle cx="298" cy="245" r="2"/><circle cx="305" cy="27" r="1"/><circle cx="363" cy="302" r="2"/>
+      </g>
+    </g>
+  </defs>
+  <use href="#sky"/><use href="#sky" transform="translate(1200 520) rotate(180)"/>
+  <g transform="translate(600 260)">
+    <circle r="178" stroke-dasharray="2 5"/><circle r="186" opacity=".6"/>
+    <use href="#dial"/><use href="#dial" transform="rotate(90)"/><use href="#dial" transform="rotate(180)"/><use href="#dial" transform="rotate(270)"/>
+    <circle r="244" opacity=".45"/><circle r="280" stroke-dasharray="1 8"/>
+    <ellipse rx="548" ry="152" transform="rotate(-12)" opacity=".42"/>
+    <ellipse rx="580" ry="166" transform="rotate(-12)" stroke-dasharray="2 5" opacity=".7"/>
+    <use href="#planet" x="-350" y="193"/><use href="#planet" x="350" y="-193"/>
+  </g>
+</svg>

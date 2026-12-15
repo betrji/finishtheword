@@ -1,0 +1,253 @@
+/* One translucent plane for all three tools. Only the active pane scrolls.
+   Keep the drawer's fixed positioning independent of the layout entrance. */
+.atlas-match .arena-layout:has(#match-panel:not([hidden])) { animation: none }
+#match-panel[hidden], #match-panel > [hidden] { display: none }
+#match-panel {
+  --atlas-text: #fffaf0;
+  --atlas-muted: #c3dedc;
+  --atlas-line: #d0ece940;
+  --atlas-surface: #d7fff610;
+  --arena-soap: #ccfff411;
+  --arena-edge: 1px solid var(--atlas-line);
+  --ink: var(--atlas-text);
+  --muted: var(--atlas-muted);
+  --green: #95efd0;
+  --coral: #ffb5a4;
+  --line: var(--atlas-line);
+  --surface: var(--atlas-surface);
+  --surface-soft: var(--arena-soap);
+  position: fixed;
+  z-index: 42;
+  inset: calc(var(--match-head, 76px) + 12px) 12px 12px auto;
+  width: 336px;
+  max-height: none;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: flex-start;
+  gap: 0;
+  margin: 0;
+  padding: 0 clamp(14px, 3vw, 20px);
+  border-radius: 17px;
+  border: 1px solid #d4f5ee55;
+  box-shadow: inset 0 1px #fff3d419, 0 12px 36px #021f3533;
+  background: linear-gradient(155deg, #123c53dc, #042e32e0);
+  -webkit-backdrop-filter: var(--landscape-soften);
+  backdrop-filter: var(--landscape-soften);
+  color-scheme: dark;
+  color: var(--atlas-text);
+  text-align: left;
+  text-shadow: none;
+  font: 400 1rem/1.5 var(--atlas-body);
+  overflow: hidden;
+  overscroll-behavior: contain;
+  animation: match-reveal .23s cubic-bezier(.2,.76,.3,1);
+}
+@keyframes match-reveal {
+  from { opacity: .4; translate: 12px 0 }
+  to { opacity: 1; translate: none }
+}
+#match-panel .tool-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex: none;
+  padding: 10px 0;
+  border-bottom: var(--arena-edge);
+}
+#match-panel .tool-heading h2 {
+  margin: 0;
+  font: 400 1.75rem/1.15 var(--atlas-display);
+  color: var(--atlas-text);
+  letter-spacing: -.02em;
+}
+#match-panel .tool-heading button {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  margin-right: -9px;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  color: var(--atlas-text);
+}
+#match-panel .tool-heading button:hover { background: var(--arena-soap) }
+#match-panel :is(button,summary,input,textarea,select,a):focus-visible {
+  outline: 2px solid var(--atlas-gold);
+  outline-offset: -2px;
+  box-shadow: none;
+}
+#match-panel > :where(.match-sidebar,.match-chat):not([hidden]) {
+  display: block;
+  flex: 1 1 0;
+  min-height: 0;
+  min-width: 0;
+  padding-block: 14px 18px;
+  overflow: auto;
+  background: none;
+}
+#match-panel, #match-panel * { scrollbar-width: thin; scrollbar-color: #d3ede569 transparent }
+#match-panel :is(.trail.panel,.alphabet-panel.panel,.community-board.panel) {
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  height: auto;
+  min-height: 100%;
+  max-height: none;
+  border: 0;
+  box-shadow: none;
+  background: transparent;
+  color: var(--atlas-text);
+  overflow: visible;
+}
+#match-panel .side-title, #match-panel .community-heading, #match-panel .trail-foot { display: none }
+#match-panel .alphabet-panel > p, #match-panel .trail-learning-hint, #match-panel .trail-empty p {
+  margin: 0 0 12px;
+  padding: 0;
+  color: var(--atlas-muted);
+  font-size: .9rem;
+}
+
+/* Keep the last letter visually linked to the next word. */
+#match-panel .word-list {
+  padding: 0;
+  overflow: visible;
+  max-height: none;
+}
+#match-panel .sample-word { color: var(--atlas-text); font-size: 1.625rem; margin-bottom: 10px }
+#match-panel .sample-word span, #match-panel .word-list em { color: var(--atlas-gold); background: transparent }
+#match-panel .word-meaning > summary { padding-block: 6px; min-height: 52px }
+#match-panel .word-meaning > summary > b { font: 400 1.33rem/1.2 var(--atlas-display) }
+#match-panel .word-meaning > summary > span { min-width: 52px; font-size: .75rem }
+#match-panel .word-you, #match-panel .word-list svg { color: var(--green) }
+#match-panel .word-them { color: var(--coral) }
+#match-panel .word-you::before, #match-panel .word-them::before { background: currentColor }
+#match-panel .definition-panel :is(p,.definition-senses > li) { font-size: .875rem }
+#match-panel .definition-panel h3 { color: var(--atlas-text) }
+#match-panel .definition-panel .definition-clock-note { color: var(--atlas-gold) }
+#match-panel .definition-credit { font-size: .75rem }
+#match-panel :is(input,textarea,select) {
+  background: #071f325e;
+  color: var(--atlas-text);
+  border: 1px solid #c3dedc75;
+  font-size: 1rem;
+}
+#match-panel option { background: #103745; color: var(--atlas-text) }
+
+/* Broad tiles so collected letters read at a glance. */
+#match-panel .alphabet-grid { grid-template-columns: repeat(7,minmax(0,1fr)); gap: 5px }
+#match-panel .alphabet-grid span { font: 400 1.0625rem/1 var(--atlas-display); border-radius: 5px }
+#match-panel .alphabet-grid .collected {
+  color: #0d2b37;
+  background: #ffdb81;
+  box-shadow: 0 2px #ac8749;
+}
+#match-panel .alphabet-player { display: block; margin: 12px 0 18px; width: 100% }
+#match-panel .alphabet-heading { font-size: .9375rem; letter-spacing: 0; color: var(--atlas-text) }
+#match-panel .alphabet-earned { font-size: .875rem; background: none; color: var(--green) }
+#match-panel .opponent-alphabets { border-top: var(--arena-edge); padding-top: 6px }
+#match-panel .opponent-alphabets summary {
+  cursor: pointer;
+  min-height: 44px;
+  padding: 11px 0;
+  color: var(--atlas-text);
+  font-size: .875rem;
+}
+#match-panel .opponent-alphabets summary span { float: right; color: var(--atlas-muted) }
+
+/* The channel and composer stay visible while the log scrolls. */
+#match-panel .community-board.panel {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  height: 100%;
+}
+#match-panel .community-board > * { flex: none }
+#match-panel .board-channels { margin: 0; gap: 4px; align-items: stretch }
+#match-panel .board-channels button {
+  flex: 1 1 auto;
+  border-radius: 0;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  background: none;
+  padding: 4px;
+  color: var(--atlas-muted);
+  font-size: .875rem;
+}
+#match-panel .board-channels button.chosen { color: #ffe39e; border-bottom-color: var(--atlas-gold) }
+#match-panel .board-channels button:hover { background: var(--arena-soap) }
+#match-panel .board-channels > span { flex: 1 0 100%; margin: 4px 0 0; font-size: .8125rem }
+#match-panel .community-messages {
+  flex: 1 1 auto;
+  height: auto;
+  min-height: 96px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-block: var(--arena-edge);
+  border-radius: 0;
+  background: transparent;
+}
+#match-panel .community-messages article { padding: 12px 0 }
+#match-panel .community-messages article button {
+  font-size: .8rem;
+  color: var(--atlas-muted);
+  min-height: 32px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+#match-panel .community-empty {
+  display: grid;
+  align-content: center;
+  min-height: 100%;
+  padding: 12px;
+  margin: 0;
+  text-align: center;
+  text-wrap: balance;
+  color: var(--atlas-muted);
+  background: none;
+  font-size: .9375rem;
+}
+#match-panel .community-compose { margin: 0; width: 100% }
+#match-panel .community-compose input::placeholder { opacity: 1; color: var(--atlas-muted) }
+#match-panel .community-compose button { color: #112e35; background: #ffda84; border: 0; box-shadow: none }
+#match-panel .community-compose button:disabled { opacity: .67 }
+#match-panel .community-board .secondary { color: var(--atlas-text); background: var(--arena-soap); border: var(--arena-edge) }
+#match-panel .community-board .text-button { color: var(--green) }
+#match-panel .board-note { margin: 0; font-size: .75rem; line-height: 1.5 }
+#match-panel .chat-safety { overflow-wrap: anywhere; padding-inline: 0 }
+#match-panel .player-safety { color: inherit; background: none; font-size: .875rem }
+#match-panel .player-safety :is(textarea,select) { max-width: 100%; width: 100% }
+#match-panel .community-board:has(.chat-safety) { height: auto }
+#match-panel .community-board:has(.chat-safety) .community-messages { max-height: 128px }
+
+@media (max-width:1079px) {
+  .atlas-match .match-shade {
+    position: fixed;
+    inset: 0;
+    z-index: 41;
+    background: #00162377;
+    touch-action: none;
+  }
+  #match-panel {
+    inset: calc(var(--viewport-top, 0px) + max(10px, env(safe-area-inset-top))) max(10px, env(safe-area-inset-right)) auto auto;
+    width: min(390px, 100vw - 20px - env(safe-area-inset-left) - env(safe-area-inset-right));
+    height: calc(var(--usable-height, 100dvh) - max(10px, env(safe-area-inset-top)) - max(10px, env(safe-area-inset-bottom)));
+    background-color: #03263366;
+  }
+}
+@media (max-height:550px) {
+  #match-panel .tool-heading { padding-block: 2px }
+  #match-panel .match-chat { padding-block: 6px }
+  #match-panel .community-board.panel { gap: 6px }
+  #match-panel .board-note { display: none }
+}
+html[data-compact-viewport=true] #match-panel .board-note { display: none }
+@media (prefers-reduced-motion:reduce) {
+  #match-panel { animation: none }
+}
+@media (prefers-reduced-transparency:reduce), (prefers-contrast:more) {
+  #match-panel { background: #082e3a; backdrop-filter: none }
+}

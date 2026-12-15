@@ -1,0 +1,189 @@
+.daily-ascent {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  aspect-ratio: 1;
+  pointer-events: none;
+  user-select: none;
+  isolation: isolate;
+}
+
+.daily-ascent .ascent-art {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.ascent-rays, .ascent-zodiac, .ascent-constellation {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: ascent-orbit-turn 92s linear infinite;
+}
+
+.ascent-zodiac { animation-duration: 68s; animation-direction: reverse }
+.ascent-constellation { animation-duration: 18s }
+
+@keyframes ascent-orbit-turn { to { transform: rotate(1turn) } }
+
+.ascent-orbit {
+  animation: ascent-orbit calc(var(--breath) * 1.5) linear infinite;
+}
+.ascent-near { animation-delay: calc(var(--breath) * -.75) }
+@keyframes ascent-orbit { to { stroke-dashoffset: -100 } }
+
+.ascent-current {
+  animation: ascent-stream var(--breath) linear infinite;
+}
+.ascent-return { animation-delay: calc(var(--breath) * -.5) }
+@keyframes ascent-stream {
+  from { stroke-dashoffset: 20 }
+  to { stroke-dashoffset: -180 }
+}
+
+.ascent-wake {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: ascent-water var(--breath) ease-out infinite;
+}
+@keyframes ascent-water {
+  0% { opacity: 0; transform: scale(.75,.65) }
+  26% { opacity: .83 }
+  100% { opacity: 0; transform: scale(1.19,1.36) }
+}
+
+.ascent-incense { animation: ascent-rise var(--breath) ease-in-out infinite }
+.ascent-second { animation-delay: calc(var(--breath) * -.5) }
+@keyframes ascent-rise {
+  0% { opacity: 0; transform: translate(0,12px) }
+  25% { opacity: 1; transform: translate(7px,-14px) }
+  63% { opacity: .9; transform: translate(-10px,-63px) }
+  100% { opacity: 0; transform: translate(12px,-118px) }
+}
+
+.ascent-echo { opacity: 0; animation: ascent-gather .62s ease-out }
+@keyframes ascent-gather {
+  0% { opacity: 0; stroke-dashoffset: 27 }
+  25% { opacity: .9 }
+  75% { opacity: .84 }
+  100% { opacity: 0; stroke-dashoffset: -100 }
+}
+
+.ascent-lift {
+  transition: transform 2.2s cubic-bezier(.22,.57,.18,1);
+}
+
+.daily-ascent[data-transcendent=true] .ascent-lift {
+  transform: translateY(-4%);
+}
+
+.ascent-aura, .ascent-fire {
+  transform-origin: center 48%;
+  transition: transform .9s ease-out, opacity .65s ease-out;
+}
+
+html[data-effects=low] .daily-ascent :is(.ascent-spark,.ascent-ripple) {
+  animation: none;
+}
+
+.ascent-jewel, .ascent-radiance, .ascent-ripple {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.ascent-jewel {
+  opacity: .82;
+  transform: scale(.75);
+  transition: opacity .32s, transform .34s cubic-bezier(.13,.87,.27,1.47);
+}
+
+.ascent-point[data-lit=true] .ascent-jewel {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.ascent-point[data-current=true] .ascent-jewel {
+  transform: scale(1.18);
+}
+
+.ascent-radiance {
+  opacity: 0;
+  transition: opacity .38s ease;
+}
+
+.ascent-point[data-lit=true] .ascent-radiance {
+  opacity: .5;
+}
+
+.ascent-point[data-current=true] .ascent-radiance {
+  opacity: 1;
+}
+
+.ascent-ripple {
+  opacity: 0;
+  animation: ascent-bloom .95s ease-out both;
+}
+
+.ascent-spark {
+  opacity: 0;
+  transform-origin: center;
+  transform-box: fill-box;
+  animation: ascent-spark .75s ease-out both;
+}
+
+.daily-ascent .ascent-name {
+  position: absolute;
+  inset: auto 0 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: .65em;
+  color: #fff8e6;
+  font: italic 600 clamp(.94rem, 1.35vw, 1.31rem)/1.2 var(--font-display, Georgia, serif);
+  text-shadow: 0 1px 3px #102e35, 0 1px 9px #102e35, 0 0 18px #102e35;
+}
+
+.ascent-name::before, .ascent-name::after {
+  content: '';
+  width: 2em;
+  height: 1px;
+  background: linear-gradient(to right, transparent, #ffefbb);
+}
+
+.ascent-name::after {
+  transform: rotate(180deg);
+}
+
+html:is([data-effects=low],[data-motion=reduced]) .daily-ascent :is(
+  .ascent-current,.ascent-orbit,.ascent-wake,.ascent-echo,.ascent-incense,.ascent-constellation
+) { display:none }
+html[data-effects=low] .daily-ascent :is(.ascent-rays,.ascent-zodiac) { animation:none }
+@media (prefers-reduced-motion:reduce) {
+  html:not([data-motion=full]) .daily-ascent :is(
+    .ascent-current,.ascent-orbit,.ascent-wake,.ascent-echo,.ascent-incense,.ascent-constellation
+  ) { display:none }
+}
+
+@keyframes ascent-bloom {
+  0% { opacity: .95; transform: scale(.45); }
+  100% { opacity: 0; transform: scale(4); }
+}
+
+@keyframes ascent-spark {
+  0% { opacity: 0; transform: translateY(-12px) scale(.25); }
+  28% { opacity: 1; transform: translateY(-35px) scale(.65); }
+  100% { opacity: 0; transform: translateY(-73px) scale(.17); }
+}
+
+.ascent-burst {
+  transform-origin: center;
+  transform-box: fill-box;
+  opacity: 0;
+  animation: ascent-unfurl 1.08s ease-out .14s both;
+}
+@keyframes ascent-unfurl {
+  0% { opacity: 0; transform: scale(.65) }
+  30% { opacity: .95; transform: scale(2.05) rotate(9deg) }
+  100% { opacity: 0; transform: scale(4.2) rotate(19deg) }
+}
+html[data-effects=low] .daily-ascent .ascent-burst { animation:none }
